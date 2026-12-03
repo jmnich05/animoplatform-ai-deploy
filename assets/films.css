@@ -1,13 +1,13 @@
 /* Campaign films, September 2026; hero film October 2026. Keep each composition's original framing.
    The hero toggle sits bottom-left because Sprig stands bottom-right in most of the hero film. */
 .film, .hero-film { margin: 0; min-width: 0; }
-.film__screen, .hero-film__screen { position: relative; overflow: hidden; border: 2px solid var(--ink); background: var(--ink); }
+.film__screen, .hero-film__screen { position: relative; overflow: hidden; border: 1px solid var(--ink); background: var(--ink); }
 .film video, .hero-film video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: contain; }
 .film--wide video { aspect-ratio: 16 / 9; }
 .film figcaption, .hero-film figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 18px; padding-top: 15px; font: 700 .7rem/1.6 var(--mono); }
 .film figcaption a, .hero-film figcaption a { text-decoration: underline; text-underline-offset: 4px; }
 .hero-film { width: 100%; max-width: 560px; justify-self: end; }
-.hero-film__screen { box-shadow: 12px 12px 0 var(--marigold); }
+.hero-film__screen { box-shadow: var(--lift-2); }
 .hero-film__toggle { position: absolute; bottom: 18px; left: 18px; min-height: 44px; padding: 10px 16px; border: 1px solid var(--paper); border-radius: 0; background: var(--ink); color: var(--paper); cursor: pointer; font: 700 .7rem/1.4 var(--mono); }
 .hero-film figcaption { padding-top: 27px; }
 .offer-grid--films { grid-template-columns: 1fr; gap: 40px; }
@@ -15,7 +15,7 @@
 .offer-grid--films .offer-card__copy { min-width: 0; }
 .offer-grid--films .offer-card h3 { margin-top: 28px; }
 .offer-grid--films .film { width: 100%; max-width: 380px; justify-self: end; }
-.offer-grid--films .offer-card--light { box-shadow: 12px 12px 0 var(--marigold); }
+.offer-grid--films .offer-card--light { box-shadow: var(--lift-2); }
 .offer-card:not(.offer-card--light) .button--text { color: var(--coral); }
 /* A card without a film puts its list in the film's column. */
 .offer-grid--films .offer-card__list { width: 100%; max-width: 420px; justify-self: end; margin: 0; padding-top: 24px; border-top: 4px solid currentColor; }
@@ -40,7 +40,7 @@
   .hero { padding-bottom: 56px; }
   .hero-grid { gap: 36px; }
   .hero-film { max-width: 400px; }
-  .hero-film__screen { box-shadow: 7px 7px 0 var(--marigold); }
+  .hero-film__screen { box-shadow: var(--lift-2); }
   .offer-grid--films .offer-card { grid-template-columns: 1fr; gap: 30px; padding: 24px; }
   .offer-grid--films .film { max-width: 360px; justify-self: center; }
   .offer-grid--films .offer-card__list { max-width: none; justify-self: stretch; }
