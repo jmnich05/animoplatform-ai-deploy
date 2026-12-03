@@ -2,8 +2,8 @@
 .growth-illustration {
   margin: 0;
   min-width: 0;
-  border: 3px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--marigold);
+  border: 1px solid var(--ink);
+  box-shadow: var(--lift-2);
 }
 .growth-illustration img {
   display: block;
