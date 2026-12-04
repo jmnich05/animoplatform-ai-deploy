@@ -872,6 +872,8 @@ body.hero-exploring::before {
 .site-footer .footer-col + .footer-col { grid-area: 1 / 3; }
 /* Muted grey is too faint through tinted glass, so the footer's small print uses the body ink. */
 .site-footer .footer-brand p { color: var(--charcoal); }
+/* Jonathan's photo under the footer's opening lines. The general footer-brand img rule sizes the logo. */
+.site-footer .footer-brand img.footer-founder { display: block; width: 104px; height: 104px; margin-top: 20px; border: 1px solid rgb(255 255 255 / .7); border-radius: 18px; object-fit: cover; box-shadow: 0 10px 20px -12px #110c0899; }
 
 /* Liquid parts, added by glass-footer.js. The glass itself moves to a layer that reaches 32px
    past the panel on every side, so an edge that bulges outward is still made of glass. */
