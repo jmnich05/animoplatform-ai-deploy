@@ -16,7 +16,7 @@ document.querySelectorAll("[data-year]").forEach((node) => {
 // browser is idle, so it never competes with the page's own first paint.
 const siteFooter = document.querySelector(".site-footer");
 if (siteFooter) {
-  const startFooter = () => import("/assets/glass-footer.js?v=20261204-glass")
+  const startFooter = () => import("/assets/glass-footer.js?v=20261204-motion")
     .then(({ mountGlassFooter }) => mountGlassFooter(siteFooter))
     .catch(() => {});
   if ("requestIdleCallback" in window) window.requestIdleCallback(startFooter, { timeout: 2500 });
