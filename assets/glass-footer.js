@@ -3,13 +3,13 @@
 // footer markup: no link, heading or word in the footer is created or changed here.
 //
 // site.css already draws the footer as frosted glass. This adds, in order:
-//   1. a still of the Ánimo gradient behind the panel (the same shader as the homepage hero);
+//   1. the live Ánimo gradient behind the panel (the same shader as the homepage hero);
 //   2. the elastic edge, the pointer droplet and click ripples;
 //   3. in Chromium, real refraction of the page behind the inner pane and the droplet
-//      (Safari and Firefox keep the CSS glass);
-//   4. the 3D glass wordmark, loaded only when the footer is nearly on screen.
+//      (Safari and Firefox keep the CSS glass).
+// The original's 3D glass wordmark was removed at Jon's request on 2026-12-04.
 
-import { renderGradientStill } from "/assets/gradient.js?v=20261204-gradient";
+import { mountGradient } from "/assets/gradient.js?v=20261204-motion";
 
 const SVG = "http://www.w3.org/2000/svg";
 const PADDING = 32; // How far the glass layer reaches past the panel on each side.
@@ -279,20 +279,17 @@ function liquidMotion({ panel, rim, clip, outline, rippleLayer, lens, intensity,
   still.addEventListener?.("change", () => reset(true));
 }
 
-export function mountGlassFooter(footer, { wordmark = "ánimo", intensity = 1, rippleStrength = 1, cursorSize = 32 } = {}) {
+export function mountGlassFooter(footer, { intensity = 1, rippleStrength = 1, cursorSize = 32 } = {}) {
   const panel = footer.querySelector(":scope > .container");
   const grid = panel?.querySelector(".footer-grid");
   if (!panel || !grid || footer.classList.contains("is-liquid")) return;
 
-  // 1. Backdrop: one frame of the gradient. The CSS gradient on the footer stays underneath.
-  const bounds = footer.getBoundingClientRect();
-  const scale = Math.min(1, 1400 / Math.max(1, bounds.width));
-  const backdrop = renderGradientStill({ width: bounds.width * scale, height: bounds.height * scale, edge: .6, time: 132 });
-  if (backdrop) {
-    backdrop.className = "footer-backdrop";
-    backdrop.setAttribute("aria-hidden", "true");
-    footer.prepend(backdrop);
-  }
+  // 1. Backdrop: the live gradient, drawn only while the footer is on screen. It sits behind
+  // frosted glass, so one canvas pixel per CSS pixel is plenty and there is no grain. The CSS
+  // gradient on the footer stays underneath for browsers without WebGL.
+  const backdrop = el("div", { class: "footer-backdrop", "aria-hidden": "true" });
+  footer.prepend(backdrop);
+  mountGradient(backdrop, { edge: .6, startAt: 132, grain: 0, maxDpr: 1 });
 
   // 2. Liquid layers around the untouched footer content.
   const clipId = "footer-glass-clip";
@@ -319,34 +316,14 @@ export function mountGlassFooter(footer, { wordmark = "ánimo", intensity = 1, r
   const diameter = Math.max(18, Math.min(cursorSize, 56));
   const lens = el("div", { class: "footer-glass__lens glass-material", "aria-hidden": "true" });
   lens.style.width = lens.style.height = `${diameter}px`;
-  const word = el("div", { class: "footer-wordmark", "aria-hidden": "true" });
 
   panel.prepend(surface);
   grid.prepend(card);
-  panel.append(word, rim, lens);
+  panel.append(rim, lens);
   footer.classList.add("is-liquid");
 
   // On a phone the panel sits 20px from the screen edge, so the edges pull less far.
   const narrow = window.matchMedia("(max-width: 720px)").matches;
   liquidMotion({ panel, rim, clip, outline, rippleLayer, lens, intensity: narrow ? intensity * .55 : intensity, rippleStrength, diameter });
   glassOptics(footer, [card, lens]);
-
-  // 3. The wordmark carries three.js, so it waits until the footer is close.
-  const showFlat = () => {
-    word.replaceChildren(Object.assign(el("span", { class: "footer-wordmark__flat" }), { textContent: wordmark }));
-  };
-  const near = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    near.disconnect();
-    import("/assets/glass-wordmark.js?v=20261204-glass")
-      .then(({ mountGlassWordmark }) => {
-        const style = getComputedStyle(footer);
-        const tint = style.getPropertyValue("--glass-tint").trim() || "#fbf5e9";
-        const opacity = parseFloat(style.getPropertyValue("--glass-opacity")) || .6;
-        const mounted = mountGlassWordmark(word, { text: wordmark, backdrop, backdropHost: footer, tint, opacity, edge: .8, intensity });
-        if (!mounted) showFlat();
-      })
-      .catch(showFlat);
-  }, { rootMargin: "900px 0px" });
-  near.observe(footer);
 }

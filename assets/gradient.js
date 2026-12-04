@@ -96,7 +96,10 @@ export const ANIMO_GRADIENT = {
   colors: ["#4a5d3a", "#7a8c5d", "#f5a623", "#e8826b"],
 };
 
-const DEFAULTS = { ...ANIMO_GRADIENT, speed: 0.8, grain: 0.3, edge: 0.35, maxDpr: 1.5 };
+// Speed: the shader drifts very slowly for its number. At 0.8 a frame differs from the one three
+// seconds earlier by about 1.5% per pixel, which reads as a still picture; 4.5 is about four
+// times that, an obvious slow roll. The original component's default is 2.
+const DEFAULTS = { ...ANIMO_GRADIENT, speed: 4.5, grain: 0.3, edge: 0.35, maxDpr: 1.5 };
 
 function rgb(hex) {
   const h = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -148,10 +151,10 @@ function build(canvas, options) {
   gl.uniform1f(at("u_edge"), options.edge);
 
   return {
-    draw(seconds) {
+    draw(time) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(locations.res, canvas.width, canvas.height);
-      gl.uniform1f(locations.time, seconds * options.speed);
+      gl.uniform1f(locations.time, time);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
     dispose() {
@@ -175,7 +178,9 @@ export function mountGradient(host, overrides = {}) {
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Start part-way into the drift so the first frame already has all four colours in view.
-  const offset = options.startAt ?? 90;
+  // The start point is in the shader's own time, so changing the speed does not move it.
+  const offset = options.startAt ?? 72;
+  const at = () => offset + clock * options.speed;
   let raf = 0, visible = true, clock = 0, last = 0, disposed = false;
 
   const frame = (now) => {
@@ -183,7 +188,7 @@ export function mountGradient(host, overrides = {}) {
     if (disposed) return;
     if (last) clock += Math.min(now - last, 100) / 1000; // A long gap (a hidden tab) does not jump the drift.
     last = now;
-    painter.draw(offset + clock);
+    painter.draw(at());
     canvas.dataset.gradientReady = "";
     if (visible && !document.hidden && !still.matches) raf = requestAnimationFrame(frame);
     else last = 0;
@@ -197,7 +202,7 @@ export function mountGradient(host, overrides = {}) {
     if (canvas.width === width && canvas.height === height) return;
     canvas.width = width;
     canvas.height = height;
-    painter.draw(offset + clock); // Repaint at once so a resize never shows a blank frame.
+    painter.draw(at()); // Repaint at once so a resize never shows a blank frame.
     wake();
   };
 
@@ -224,8 +229,8 @@ export function mountGradient(host, overrides = {}) {
 
 // One frame, copied to a 2D canvas so it can be shown, read and reused after the WebGL context
 // that drew it has been released. Returns null where WebGL is unavailable.
-export function renderGradientStill({ width, height, time = 90, ...overrides }) {
-  const options = { ...DEFAULTS, grain: 0, speed: 1, ...overrides };
+export function renderGradientStill({ width, height, time = 72, ...overrides }) {
+  const options = { ...DEFAULTS, grain: 0, ...overrides };
   const scratch = document.createElement("canvas");
   scratch.width = Math.max(1, Math.round(width));
   scratch.height = Math.max(1, Math.round(height));

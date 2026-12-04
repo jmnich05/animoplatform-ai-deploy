@@ -816,11 +816,10 @@ body.hero-exploring::before {
 }
 
 /* Liquid glass footer
-   The footer's own links and words are untouched; this gives them a frosted-glass panel over a
-   still of the Ánimo gradient. These rules alone draw plain frosted glass, which is what a
+   The footer's own links and words are untouched; this gives them a frosted-glass panel over
+   the Ánimo gradient. These rules alone draw plain frosted glass, which is what a
    browser without JavaScript shows. assets/glass-footer.js then adds the liquid parts: edges
-   that bulge toward the pointer, a droplet that follows it, ripples on a click and the glass
-   wordmark. Adapted from the "Liquid Glass Wordmark Footer" by Troy Lorents / Automate Flows. */
+   that bulge toward the pointer, a droplet that follows it, and ripples on a click. Adapted from the "Liquid Glass Wordmark Footer" by Troy Lorents / Automate Flows. */
 .site-footer {
   --glass-blur: 18px;
   --glass-opacity: .66;
@@ -839,11 +838,12 @@ body.hero-exploring::before {
     radial-gradient(60% 100% at 58% 50%, #7a8c5d, rgba(122,140,93,0) 78%),
     #4a5d3a;
 }
-.footer-backdrop { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.footer-backdrop { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.footer-backdrop > canvas { display: block; width: 100%; height: 100%; }
 .site-footer > .container {
   position: relative;
   width: min(100% - 64px, calc(var(--container) + 80px));
-  padding: 44px 40px 22px;
+  padding: 44px 40px 30px;
   border-radius: 28px;
 }
 .site-footer:not(.is-liquid) > .container,
@@ -909,19 +909,6 @@ body.hero-exploring::before {
   border-radius: 20px;
   pointer-events: none;
 }
-.footer-wordmark { position: relative; z-index: 2; height: clamp(140px, 16vw, 230px); margin-top: 6px; filter: drop-shadow(0 12px 8px #120c062b); }
-.footer-wordmark canvas { display: block; max-width: 100%; }
-.footer-wordmark__flat {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  justify-content: center;
-  color: color-mix(in srgb, var(--ink) 38%, transparent);
-  font: 800 clamp(60px, 17vw, 240px)/1 var(--sans);
-  letter-spacing: -.04em;
-  text-shadow: 0 2px 0 #fff9, 0 8px 10px #0003;
-}
 @media (max-width: 720px) {
   .site-footer { padding: 48px 0 44px; }
   .site-footer > .container { width: min(100% - 40px, var(--container)); padding: 30px 22px 18px; border-radius: 26px 26px 18px 18px; }
@@ -929,7 +916,6 @@ body.hero-exploring::before {
   .site-footer .footer-brand + .footer-col { grid-area: 2 / 1; }
   .site-footer .footer-col + .footer-col { grid-area: 2 / 2; }
   .footer-glass__card { grid-column: 1 / -1; grid-row: 2; margin: -18px -12px; }
-  .footer-wordmark { height: 120px; margin-top: 10px; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .site-footer:not(.is-liquid) > .container, .site-footer .glass-material { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
