@@ -1,0 +1,55 @@
+/* Homepage hero: the live Ánimo gradient (assets/gradient.js) with the headline over it.
+   The section's own background is a still of the same colours, so there is always a picture
+   behind the words: before the first frame, without JavaScript and without WebGL. */
+.hero--gradient {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(560px, calc(100svh - 118px), 820px);
+  padding: 72px 0 84px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 50% 50%, rgba(23,20,17,0) 30%, rgba(23,20,17,.7) 100%),
+    radial-gradient(34% 60% at 46% 30%, rgba(245,166,35,.5), rgba(245,166,35,0) 70%),
+    radial-gradient(40% 60% at 80% 86%, rgba(232,130,107,.5), rgba(232,130,107,0) 72%),
+    radial-gradient(60% 90% at 64% 50%, #7a8c5d, rgba(122,140,93,0) 75%),
+    #4a5d3a;
+}
+.hero--gradient > canvas {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.hero--gradient > canvas[data-gradient-ready] { opacity: 1; }
+/* The colours drift, so the words get their own shade: dark at the left where the copy sits,
+   clear by the middle so the glow stays bright. */
+.hero--gradient::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23,20,17,.72) 0%, rgba(23,20,17,.5) 34%, rgba(23,20,17,0) 68%);
+  pointer-events: none;
+}
+.hero-gradient__inner { position: relative; }
+.hero--gradient .hero-copy { max-width: 760px; }
+.hero--gradient .hero h1, .hero--gradient h1 { max-width: none; }
+.hero--gradient .hero-headline__statement { font-size: clamp(3.2rem, 6.4vw, 6.2rem); line-height: .9; text-wrap: initial; }
+.hero--gradient .hero-headline__statement span { display: block; }
+.hero--gradient .hero-copy > p:not(.eyebrow):not(.hero-note) { max-width: 520px; text-shadow: 0 1px 14px rgba(23,20,17,.45); }
+.hero--gradient .hero-note { margin-bottom: 0; color: rgba(245,235,216,.88); }
+.hero--gradient .hero-note a { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: .18em; }
+.hero--gradient .hero-note strong { color: var(--paper); }
+
+@media (max-width: 720px) {
+  .hero--gradient { min-height: clamp(520px, calc(100svh - 150px), 720px); padding: 48px 0 56px; }
+  /* On a phone the copy spans the full width, so the shade does too. */
+  .hero--gradient::before { background: linear-gradient(180deg, rgba(23,20,17,.58) 0%, rgba(23,20,17,.42) 60%, rgba(23,20,17,.2) 100%); }
+  .hero--gradient .hero-headline__statement { font-size: clamp(2.7rem, 13vw, 3.6rem); }
+}
