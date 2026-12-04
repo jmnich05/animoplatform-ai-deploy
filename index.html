@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="stylesheet" href="/assets/vendor/phosphor/style.css">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261204-motion">
+  <link rel="stylesheet" href="/assets/site.css?v=20261204-header">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -61,6 +61,7 @@
   </script>
   <link rel="stylesheet" href="/assets/pricing.css?v=20261203-guide">
   <link rel="stylesheet" href="/assets/gradient-hero.css?v=20261204-gradient">
+  <link rel="stylesheet" href="/assets/fix-row.css?v=20261204-row">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,7 +98,7 @@
           </div>
           <a class="button button--cream" href="/services/" data-track="home_services">How the work is done <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </header>
-        <div class="fix-grid">
+        <div class="fix-grid" data-fix-row>
           <article class="fix-card" data-reveal>
             <div class="fix-card__top"><span class="tag"><i class="ph ph-chart-line-up" aria-hidden="true"></i> Traffic that converts</span></div>
             <h3>More eyes, more bookings.</h3>
@@ -107,6 +108,7 @@
             </dl>
             <p class="fix-stat"><strong>1.5–3×</strong><span>the traffic and conversions to expect in your first 12 months</span></p>
             <p class="fix-card__work">Website · SEO · Google and Meta ads · Conversion tracking</p>
+            <a class="button fix-card__cta" href="/services/conversion-optimization/" data-track="home_fix_traffic">Turn more visits into bookings <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </article>
           <article class="fix-card" data-reveal>
             <div class="fix-card__top"><span class="tag"><i class="ph ph-map-pin" aria-hidden="true"></i> Foot traffic</span></div>
@@ -116,6 +118,7 @@
               <div><dt>What we bring</dt><dd>Local search, Google Maps and ads built to send people to you in person, and to grow sales and revenue, not just sessions.</dd></div>
             </dl>
             <p class="fix-card__work">Google Business Profile · Maps and local SEO · Local ads · Call and direction tracking</p>
+            <a class="button fix-card__cta" href="/services/seo-packages/" data-track="home_fix_foot_traffic">Bring more people in <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </article>
           <article class="fix-card" data-reveal>
             <div class="fix-card__top"><span class="tag"><i class="ph ph-handshake" aria-hidden="true"></i> Reputation</span></div>
@@ -125,6 +128,7 @@
               <div><dt>What we bring</dt><dd>A stronger brand and reputation everywhere people check: Google, reviews, directories and AI search tools.</dd></div>
             </dl>
             <p class="fix-card__work">Reviews · Listings · Brand and content · AI search visibility</p>
+            <a class="button fix-card__cta" href="/contact/" data-track="home_fix_reputation">Build a name people trust <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </article>
           <article class="fix-card" data-reveal>
             <div class="fix-card__top"><span class="tag"><i class="ph ph-sun-horizon" aria-hidden="true"></i> What’s next</span></div>
@@ -134,6 +138,7 @@
               <div><dt>What we bring</dt><dd>A site and a business tuned for search as it works today, and ready for the next 1 to 3 years, as AI agents do more of the searching and recommending.</dd></div>
             </dl>
             <p class="fix-card__work">Structured data · Plain answers · Agent-ready booking and contact</p>
+            <a class="button fix-card__cta" href="/services/ai-search-optimization/" data-track="home_fix_next">Get ready for AI search <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </article>
         </div>
         <p class="fix-note">The 1.5 to 3× range comes from the website sessions and conversions Ánimo clients have seen so far. It is what we plan for, not a guarantee: your starting point and your market set the pace.</p>
@@ -227,11 +232,13 @@
       <div class="footer-grid"><div class="footer-brand"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"><p>Websites, search and ads that bring small businesses more customers. Based in Louisville, Kentucky.</p></div><div class="footer-col"><h2>Services</h2><ul><li><a href="/services/">Services</a></li><li><a href="/small-businesses/">Small businesses</a></li><li><a href="/therapy-practices/">Therapy practices</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/work/">Current and former clients</a></li><li><a href="/contact/">Start a project</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/">Contact</a></li><li><a href="mailto:letsconnect@animoplatform.net">Email Jonathan</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-year></span> Ánimo, LLC · Louisville, Kentucky</span><span>Modernize your website. Drive more revenue.</span></div>
     </div>
   </footer>
-  <script type="module" src="/assets/site.js?v=20261204-motion"></script>
+  <script type="module" src="/assets/site.js?v=20261204-header"></script>
   <script type="module">
     import { mountGradient } from "/assets/gradient.js?v=20261204-motion";
     const hero = document.querySelector("[data-gradient-hero]");
     if (hero) mountGradient(hero);
+    const fixRow = document.querySelector("[data-fix-row]");
+    if (fixRow) import("/assets/fix-row.js?v=20261204-row").then(({ mountFixRow }) => mountFixRow(fixRow)).catch(() => {});
   </script>
 </body>
 </html>

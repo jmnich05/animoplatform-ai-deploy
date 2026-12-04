@@ -191,8 +191,10 @@ function liquidMotion({ panel, rim, clip, outline, rippleLayer, lens, intensity,
     }
     draw();
     drawRipples(dt);
-    lens.style.transform = `translate3d(${round(pointer.x - diameter / 2)}px,${round(pointer.y - diameter / 2)}px,0)`;
-    lens.style.opacity = String(round(pointer.visible));
+    if (lens) {
+      lens.style.transform = `translate3d(${round(pointer.x - diameter / 2)}px,${round(pointer.y - diameter / 2)}px,0)`;
+      lens.style.opacity = String(round(pointer.visible));
+    }
     const unsettled = edges.some((e) => Math.abs(e.value - e.target) > .015 || Math.abs(e.velocity) > .05)
       || Math.abs(pointer.x - pointer.targetX) + Math.abs(pointer.y - pointer.targetY) > .1
       || Math.abs(pointer.visible - pointer.targetVisible) > .002 || waves.some(Boolean);
@@ -201,7 +203,7 @@ function liquidMotion({ panel, rim, clip, outline, rippleLayer, lens, intensity,
       edges.forEach((e) => { e.value = e.target; e.velocity = 0; });
       draw();
       pointer.visible = pointer.targetVisible;
-      lens.style.opacity = String(pointer.visible);
+      if (lens) lens.style.opacity = String(pointer.visible);
       last = 0;
     }
   }
@@ -218,7 +220,7 @@ function liquidMotion({ panel, rim, clip, outline, rippleLayer, lens, intensity,
       raf = 0; last = 0; pointer.visible = 0; pointer.initialized = false;
       clearRipples();
       edges.forEach((e) => { e.value = 0; e.velocity = 0; });
-      lens.style.opacity = "0";
+      if (lens) lens.style.opacity = "0";
       draw();
     } else wake();
   }
@@ -279,23 +281,11 @@ function liquidMotion({ panel, rim, clip, outline, rippleLayer, lens, intensity,
   still.addEventListener?.("change", () => reset(true));
 }
 
-export function mountGlassFooter(footer, { intensity = 1, rippleStrength = 1, cursorSize = 32 } = {}) {
-  const panel = footer.querySelector(":scope > .container");
-  const grid = panel?.querySelector(".footer-grid");
-  if (!panel || !grid || footer.classList.contains("is-liquid")) return;
-
-  // 1. Backdrop: the live gradient, drawn only while the footer is on screen. It sits behind
-  // frosted glass, so one canvas pixel per CSS pixel is plenty and there is no grain. The CSS
-  // gradient on the footer stays underneath for browsers without WebGL.
-  const backdrop = el("div", { class: "footer-backdrop", "aria-hidden": "true" });
-  footer.prepend(backdrop);
-  mountGradient(backdrop, { edge: .6, startAt: 132, grain: 0, maxDpr: 1 });
-
-  // 2. Liquid layers around the untouched footer content.
-  const clipId = "footer-glass-clip";
+/** The layers every liquid panel shares: the glass surface, clipped to the elastic outline, and
+ *  the SVG that draws that outline and the click ripples. */
+function glassLayers(clipId) {
   const surface = el("div", { class: "footer-glass__surface glass-material", "aria-hidden": "true" });
   surface.style.clipPath = `url(#${clipId})`;
-  const card = el("div", { class: "footer-glass__card glass-material", "aria-hidden": "true" });
   const rim = el("svg", { class: "footer-glass__rim", viewBox: "0 0 1064 664", preserveAspectRatio: "none", "aria-hidden": "true" }, SVG);
   const defs = el("defs", {}, SVG);
   const clipPath = el("clipPath", { id: clipId, clipPathUnits: "userSpaceOnUse" }, SVG);
@@ -313,6 +303,37 @@ export function mountGlassFooter(footer, { intensity = 1, rippleStrength = 1, cu
   }
   const outline = el("path", { "vector-effect": "non-scaling-stroke" }, SVG);
   rim.append(defs, rippleLayer, outline);
+  return { surface, rim, clip, outline, rippleLayer };
+}
+
+/** The header as the same glass: one bar with the elastic edge and click ripples. It has no
+ *  pointer droplet, which would sit on the navigation words, and its edges pull less far, so
+ *  the bar stays calm while someone is aiming at a link. */
+export function mountGlassHeader(header, { intensity = .5, rippleStrength = .8 } = {}) {
+  const panel = header.querySelector(":scope > .container");
+  if (!panel || header.classList.contains("is-liquid")) return;
+  const { surface, rim, clip, outline, rippleLayer } = glassLayers("header-glass-clip");
+  panel.prepend(surface);
+  panel.append(rim);
+  header.classList.add("is-liquid");
+  liquidMotion({ panel, rim, clip, outline, rippleLayer, lens: null, intensity, rippleStrength, diameter: 0 });
+}
+
+export function mountGlassFooter(footer, { intensity = 1, rippleStrength = 1, cursorSize = 32 } = {}) {
+  const panel = footer.querySelector(":scope > .container");
+  const grid = panel?.querySelector(".footer-grid");
+  if (!panel || !grid || footer.classList.contains("is-liquid")) return;
+
+  // 1. Backdrop: the live gradient, drawn only while the footer is on screen. It sits behind
+  // frosted glass, so one canvas pixel per CSS pixel is plenty and there is no grain. The CSS
+  // gradient on the footer stays underneath for browsers without WebGL.
+  const backdrop = el("div", { class: "footer-backdrop", "aria-hidden": "true" });
+  footer.prepend(backdrop);
+  mountGradient(backdrop, { edge: .6, startAt: 132, grain: 0, maxDpr: 1 });
+
+  // 2. Liquid layers around the untouched footer content.
+  const { surface, rim, clip, outline, rippleLayer } = glassLayers("footer-glass-clip");
+  const card = el("div", { class: "footer-glass__card glass-material", "aria-hidden": "true" });
   const diameter = Math.max(18, Math.min(cursorSize, 56));
   const lens = el("div", { class: "footer-glass__lens glass-material", "aria-hidden": "true" });
   lens.style.width = lens.style.height = `${diameter}px`;
