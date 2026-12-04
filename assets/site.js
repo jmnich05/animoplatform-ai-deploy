@@ -12,6 +12,17 @@ document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
 
+// Liquid glass footer: site.css draws the plain glass; this adds the moving parts once the
+// browser is idle, so it never competes with the page's own first paint.
+const siteFooter = document.querySelector(".site-footer");
+if (siteFooter) {
+  const startFooter = () => import("/assets/glass-footer.js?v=20261204-glass")
+    .then(({ mountGlassFooter }) => mountGlassFooter(siteFooter))
+    .catch(() => {});
+  if ("requestIdleCallback" in window) window.requestIdleCallback(startFooter, { timeout: 2500 });
+  else window.setTimeout(startFooter, 600);
+}
+
 const siteHeader = document.querySelector("[data-site-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const navToggleLabel = navToggle?.querySelector("[data-nav-toggle-label]");

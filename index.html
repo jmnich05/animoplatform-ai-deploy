@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="Ánimo">
   <meta property="og:title" content="More traffic, more bookings, more revenue for small businesses | Ánimo">
   <meta property="og:description" content="Websites, SEO, AI search and ads that bring small businesses more customers, online and through the door.">
-  <meta property="og:image" content="https://animoplatform.net/assets/court/20261120/s1/poster.jpg">
+  <meta property="og:image" content="https://animoplatform.net/assets/hero/animo-gradient-share-20261204.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="More traffic. More bookings. More revenue. Ánimo, for small businesses.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/animo-app-icon.svg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="stylesheet" href="/assets/vendor/phosphor/style.css">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261203-guide">
+  <link rel="stylesheet" href="/assets/site.css?v=20261204-glass">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,29 +60,7 @@
   }
   </script>
   <link rel="stylesheet" href="/assets/pricing.css?v=20261203-guide">
-  <link rel="stylesheet" href="/assets/hoops.css?v=20261202-polish">
-  <link rel="stylesheet" href="/assets/court.css?v=20261202-polish">
-  <script>
-    // The film hero plays video, so it is only for visitors who allow motion and have not asked to
-    // save data. Decide before first paint, so nobody sees one hero swap for the other. Everyone
-    // else keeps the tap-the-ball court. Add ?hero=tap to the address to see that court on any device.
-    (function () {
-      try {
-        var c = navigator.connection;
-        var ok = window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-          !(c && c.saveData) && !/[?&]hero=tap\b/.test(location.search);
-        if (!ok) return;
-        document.documentElement.classList.add("court-on");
-        var tall = window.matchMedia("(max-aspect-ratio: 4/5)").matches;
-        var link = document.createElement("link");
-        link.rel = "preload";
-        link.as = "image";
-        link.fetchPriority = "high";
-        link.href = "/assets/court/20261120/s1/" + (tall ? "start.webp" : "poster.jpg");
-        document.head.appendChild(link);
-      } catch (e) {}
-    })();
-  </script>
+  <link rel="stylesheet" href="/assets/gradient-hero.css?v=20261204-gradient">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -92,167 +70,21 @@
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-mobile-nav><ul class="mobile-nav__links"><li><a href="/services/"><strong>Services</strong><span>Websites, search and ads that bring customers in</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/small-businesses/"><strong>Small businesses</strong><span>The work, shown on an example shop</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/therapy-practices/"><strong>Therapy practices</strong><span>The right clients, booked privately</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/pricing/"><strong>Pricing</strong><span>Three plans, from $199 a month</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/work/"><strong>Work</strong><span>Current and former clients</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/about/"><strong>About</strong><span>Meet Jonathan, who does the work</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/insights/"><strong>Insights</strong><span>Guides on search, websites and ads</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li></ul><div class="mobile-nav__foot"><a class="button mobile-nav__cta" href="/contact/" data-track="mobile_nav_contact">Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a><a class="mobile-nav__email" href="mailto:letsconnect@animoplatform.net"><i class="ph ph-envelope-simple" aria-hidden="true"></i> letsconnect@animoplatform.net</a></div></nav>
 
   <main id="main">
-    <section class="hero hero--hoops" data-court>
-      <div class="court-stage" data-court-stage>
-      <div class="court-film" aria-hidden="true" data-court-film>
-        <div class="court-scene" data-court-scene>
-          <video class="court-clip" muted playsinline preload="none" poster="/assets/court/20261120/s1/start.webp" width="832" height="1114" data-court-video></video>
-          <img class="court-clip court-still" src="/assets/court/20261120/s1/end.webp" alt="" width="800" height="1071" loading="lazy" decoding="async" data-court-still="end">
-          <img class="court-clip court-still is-on" src="/assets/court/20261120/s1/start.webp" alt="" width="800" height="1071" decoding="async" data-court-still="start">
-          <img class="court-clip court-still" src="/assets/court/20261120/s1/confetti.webp" alt="" width="800" height="1071" loading="lazy" decoding="async" data-court-still="confetti">
-          <img class="court-plate" src="/assets/court/20261120/s1/plate.webp" alt="" width="1920" height="1072" decoding="async" data-court-plate>
-        </div>
-      </div>
-      <div class="container hero-grid hero-grid--hoops">
+    <section class="hero hero--gradient" data-gradient-hero>
+      <div class="container hero-gradient__inner">
         <div class="hero-copy">
           <p class="eyebrow">Louisville, Kentucky boutique marketing studio · From $199 a month</p>
           <h1 class="hero-headline">
             <span class="hero-headline__setup">For small businesses</span>
             <span class="hero-headline__statement"><span>More traffic.</span> <span>More bookings.</span> <span>More revenue.</span></span>
           </h1>
-          <p>Websites, search and ads that bring small businesses more customers, online and through the door. Take four shots to see how.</p>
-        </div>
-
-        <div class="hoops" data-hoops>
-          <div class="hoops__court" data-hoops-court>
-            <div class="hoops__tally" aria-hidden="true"><span>Made</span><span class="hoops__pips"><i data-hoops-pip></i><i data-hoops-pip></i><i data-hoops-pip></i><i data-hoops-pip></i></span></div>
-            <svg class="hoops__hoop hoops__hoop--back" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
-              <rect x="150" y="249" width="46" height="11" fill="#f5ebd8"/>
-              <rect x="168" y="56" width="10" height="196" fill="#f5ebd8"/>
-              <path d="M172 62 140 70M172 104 140 86" fill="none" stroke="#f5ebd8" stroke-width="8"/>
-              <path d="M140 26 146 27.500V127.500L140 126Z" fill="#cdbf9f"/>
-              <path d="M108 18 140 26V126L108 118Z" fill="#fbf5e9"/>
-              <path d="M114 72 134 77V112L114 107Z" fill="none" stroke="#c85a3d" stroke-width="3" stroke-linejoin="round"/>
-              <ellipse cx="74" cy="112" rx="34" ry="9" fill="#000" fill-opacity=".45"/>
-              <path d="M40 112A34 9 0 0 1 108 112" fill="none" stroke="#c85a3d" stroke-width="5"/>
-              <rect x="103" y="107" width="9" height="11" fill="#c85a3d"/>
-            </svg>
-            <span class="hoops__shadow" aria-hidden="true"></span>
-            <button class="hoops__ball" type="button" data-hoops-ball aria-describedby="hoops-card">
-              <span class="hoops__ball-art" data-hoops-ball-art><svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="28" fill="#f5a623" stroke="#171411" stroke-width="3"/><path d="M30 2V58M2 30H58M10.500 10C22 22 22 38 10.500 50M49.500 10C38 22 38 38 49.500 50" fill="none" stroke="#171411" stroke-width="2.400" stroke-linecap="round"/></svg></span>
-              <span class="visually-hidden" data-hoops-ball-label>Take shot 1 of 4</span>
-            </button>
-            <svg class="hoops__hoop hoops__hoop--front" viewBox="0 0 200 260" aria-hidden="true" focusable="false">
-              <g class="hoops__netmesh" fill="none" stroke="#fbf5e9" stroke-width="1.800" stroke-linecap="round" stroke-opacity=".92">
-                <path d="M41 114 52 164M54 119 60 167M68 121 70 168M80 121 78 168M94 119 88 167M107 114 96 164"/>
-                <path d="M41 114 60 167M54 119 70 168M68 121 78 168M80 121 88 167M94 119 96 164M54 119 52 164M68 121 60 167M80 121 70 168M94 119 78 168M107 114 88 167"/>
-                <path d="M52 164Q74 172 96 164"/>
-              </g>
-              <path d="M40 112A34 9 0 0 0 108 112" fill="none" stroke="#e8826b" stroke-width="5"/>
-              <circle data-hoops-target cx="74" cy="112" r="2" fill="none"/>
-            </svg>
-            <span class="hoops__hint" data-hoops-hint aria-hidden="true">Tap the ball</span>
-            <span class="hoops__swish" aria-hidden="true">Swish!</span>
-            <div class="hoops__floor" data-hoops-floor></div>
-            <div class="hoops__banner" data-hoops-banner>
-              <p class="hoops__banner-kicker">4 for 4</p>
-              <p class="hoops__banner-title">Let’s make this happen together.</p>
-              <div class="hoops__banner-actions">
-                <a class="button button--dark" href="/contact/" data-track="hero_game_cta" data-hoops-cta>Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-                <button class="hoops__again" type="button" data-hoops-again>Play again</button>
-              </div>
-            </div>
-          </div>
-          <div class="hoops__card" id="hoops-card">
-            <div class="hoops__slide is-active" data-hoops-slide>
-              <p class="hoops__label">4 shots · 4 fixes</p>
-              <p class="hoops__title">Take your first shot.</p>
-              <p class="hoops__intro">Each make shows one problem we solve for small businesses, and what we bring in its place. <a href="#four-fixes">Or read all four.</a></p>
-              <p class="hoops__themes" aria-hidden="true"><span>01 Traffic</span><span>02 Foot traffic</span><span>03 Reputation</span><span>04 What’s next</span></p>
-            </div>
-            <div class="hoops__slide" data-hoops-slide>
-              <p class="hoops__label">Shot 1 of 4 · Traffic that converts</p>
-              <p class="hoops__title">More eyes, more bookings.</p>
-              <dl class="hoops__pair">
-                <div><dt>We solve</dt><dd>Too few people find you online, and too few of them book, call or buy.</dd></div>
-                <div><dt>We bring</dt><dd>More of the right traffic, turned into bookings, consultations and sales. Expect <mark>1.5 to 3×</mark> in the first 12 months.</dd></div>
-              </dl>
-            </div>
-            <div class="hoops__slide" data-hoops-slide>
-              <p class="hoops__label">Shot 2 of 4 · Foot traffic</p>
-              <p class="hoops__title">More people through your door.</p>
-              <dl class="hoops__pair">
-                <div><dt>We solve</dt><dd>Website visits that never turn into visits to your location.</dd></div>
-                <div><dt>We bring</dt><dd>Search, Maps and ads that send people to you in person and grow revenue, not just sessions.</dd></div>
-              </dl>
-            </div>
-            <div class="hoops__slide" data-hoops-slide>
-              <p class="hoops__label">Shot 3 of 4 · Reputation</p>
-              <p class="hoops__title">A name people trust.</p>
-              <dl class="hoops__pair">
-                <div><dt>We solve</dt><dd>A brand that looks thin or out of date when someone looks you up.</dd></div>
-                <div><dt>We bring</dt><dd>A stronger presence and reputation on Google, in reviews and in AI search tools.</dd></div>
-              </dl>
-            </div>
-            <div class="hoops__slide" data-hoops-slide>
-              <p class="hoops__label">Shot 4 of 4 · What’s next</p>
-              <p class="hoops__title">Ready for what’s next.</p>
-              <dl class="hoops__pair">
-                <div><dt>We solve</dt><dd>A site built for the way people searched five years ago.</dd></div>
-                <div><dt>We bring</dt><dd>A business tuned for search today and ready for the next 1 to 3 years, when AI agents do the searching.</dd></div>
-              </dl>
-            </div>
-          </div>
-          <p class="visually-hidden" aria-live="polite" data-hoops-live></p>
-        </div>
-
-        <div class="hero-foot">
+          <p>Websites, search and ads that bring small businesses more customers, online and through the door.</p>
           <div class="hero-actions">
-            <button class="button court-start" type="button" data-court-start>Take the shot <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
-            <a class="button court-talk" href="/contact/" data-track="hero_contact">Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="button button--dark court-fixes" href="#four-fixes" data-track="hero_four_fixes">See the four fixes <span aria-hidden="true">↓</span></a>
+            <a class="button" href="/contact/" data-track="hero_contact">Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a class="button button--dark" href="#four-fixes" data-track="hero_four_fixes">See the four fixes <span aria-hidden="true">↓</span></a>
           </div>
           <p class="hero-note"><i class="ph ph-check" aria-hidden="true"></i> <span>Plans from <strong>$199 a month</strong>. Your first call and website audit are free. <a href="#pricing" data-track="hero_pricing">See pricing</a></span></p>
         </div>
-      </div>
-
-      <div class="court-ui" data-court-ui>
-        <button class="court-ball" type="button" data-court-ball><span class="court-ball__ring" aria-hidden="true"></span><span class="court-ball__label" data-court-ball-label>Tap the ball</span></button>
-        <div class="container court-ui__inner">
-          <div class="court-panel" data-court-panel>
-          <div class="court-cards">
-            <article class="court-card court-card--coral" data-court-card>
-              <p class="court-card__kicker">1 of 4 · Traffic that converts</p>
-              <h2 class="court-card__title">More eyes, more bookings.</h2>
-              <p class="court-card__bring">More of the right traffic, turned into bookings, consultations and sales.</p>
-              <p class="court-card__stat"><strong>1.5–3×</strong><span>to expect in your first 12 months</span></p>
-              <p class="court-card__solve"><span>We solve</span> Too few people find you online, and too few of them book, call or buy.</p>
-            </article>
-            <article class="court-card court-card--forest" data-court-card>
-              <p class="court-card__kicker">2 of 4 · Foot traffic</p>
-              <h2 class="court-card__title">More people through your door.</h2>
-              <p class="court-card__bring">Search, Maps and ads that send people to you in person and grow revenue, not just sessions.</p>
-              <p class="court-card__solve"><span>We solve</span> Website visits that never turn into visits to your location.</p>
-            </article>
-            <article class="court-card court-card--sage" data-court-card>
-              <p class="court-card__kicker">3 of 4 · Reputation</p>
-              <h2 class="court-card__title">A name people trust.</h2>
-              <p class="court-card__bring">A stronger presence and reputation on Google, in reviews and in AI search tools.</p>
-              <p class="court-card__solve"><span>We solve</span> A brand that looks thin or out of date when someone looks you up.</p>
-            </article>
-            <article class="court-card court-card--ink" data-court-card>
-              <p class="court-card__kicker">4 of 4 · What’s next</p>
-              <h2 class="court-card__title">Ready for what’s next.</h2>
-              <p class="court-card__bring">A business tuned for search today and ready for the next 1 to 3 years, when AI agents do the searching.</p>
-              <p class="court-card__solve"><span>We solve</span> A site built for the way people searched five years ago.</p>
-            </article>
-            <div class="court-final" data-court-final>
-              <p class="court-final__kicker">4 for 4</p>
-              <p class="court-final__title">Let’s make this happen together.</p>
-              <div class="court-final__actions">
-                <a class="button" href="/contact/" data-track="hero_film_cta" data-court-cta>Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-                <button class="court-again" type="button" data-court-again>Watch again</button>
-              </div>
-            </div>
-          </div>
-          <div class="court-actions">
-            <button class="court-next" type="button" data-court-next><span data-court-next-label>Next shot</span> <i class="ph ph-arrow-right" aria-hidden="true"></i></button>
-            <span class="court-hud"><span class="court-hud__pips" aria-hidden="true"><i data-court-pip></i><i data-court-pip></i><i data-court-pip></i><i data-court-pip></i></span><span class="court-hud__label" data-court-hud-label>Shot 1 of 4</span></span>
-          </div>
-          <p class="visually-hidden" aria-live="polite" data-court-live></p>
-          </div>
-        </div>
-      </div>
       </div>
     </section>
 
@@ -395,17 +227,11 @@
       <div class="footer-grid"><div class="footer-brand"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"><p>Websites, search and ads that bring small businesses more customers. Based in Louisville, Kentucky.</p></div><div class="footer-col"><h2>Services</h2><ul><li><a href="/services/">Services</a></li><li><a href="/small-businesses/">Small businesses</a></li><li><a href="/therapy-practices/">Therapy practices</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/work/">Current and former clients</a></li><li><a href="/contact/">Start a project</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/">Contact</a></li><li><a href="mailto:letsconnect@animoplatform.net">Email Jonathan</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-year></span> Ánimo, LLC · Louisville, Kentucky</span><span>Modernize your website. Drive more revenue.</span></div>
     </div>
   </footer>
-  <script type="module" src="/assets/site.js?v=20261029-sticky-nav"></script>
+  <script type="module" src="/assets/site.js?v=20261204-glass"></script>
   <script type="module">
-    const root = document.documentElement;
-    const tapCourt = () => import("/assets/hoops.js?v=20261120-hoops");
-    if (root.classList.contains("court-on")) {
-      import("/assets/court.js?v=20261126-phone")
-        .then((film) => film.start())
-        .catch(() => { root.classList.remove("court-on"); tapCourt(); });
-    } else {
-      tapCourt();
-    }
+    import { mountGradient } from "/assets/gradient.js?v=20261204-gradient";
+    const hero = document.querySelector("[data-gradient-hero]");
+    if (hero) mountGradient(hero);
   </script>
 </body>
 </html>
