@@ -12,16 +12,45 @@ document.querySelectorAll("[data-year]").forEach((node) => {
   node.textContent = new Date().getFullYear();
 });
 
-// Liquid glass footer: site.css draws the plain glass; this adds the moving parts once the
-// browser is idle, so it never competes with the page's own first paint.
+// Liquid glass header and footer: site.css draws the plain glass; this adds the moving parts
+// once the browser is idle, so it never competes with the page's own first paint.
 const siteFooter = document.querySelector(".site-footer");
-if (siteFooter) {
-  const startFooter = () => import("/assets/glass-footer.js?v=20261204-motion")
-    .then(({ mountGlassFooter }) => mountGlassFooter(siteFooter))
+const glassHeader = document.querySelector(".site-header");
+if (siteFooter || glassHeader) {
+  const startGlass = () => import("/assets/glass-footer.js?v=20261204-header")
+    .then(({ mountGlassFooter, mountGlassHeader }) => {
+      if (glassHeader) mountGlassHeader(glassHeader);
+      if (siteFooter) mountGlassFooter(siteFooter);
+    })
     .catch(() => {});
-  if ("requestIdleCallback" in window) window.requestIdleCallback(startFooter, { timeout: 2500 });
-  else window.setTimeout(startFooter, 600);
+  if ("requestIdleCallback" in window) window.requestIdleCallback(startGlass, { timeout: 2500 });
+  else window.setTimeout(startGlass, 600);
 }
+
+// Email links. A mailto: link only does something if the visitor's browser has a mail app
+// set up; in a private window or on a shared computer a click can do nothing at all. So every
+// email link also copies the address and says so, and the mail app still opens where there is one.
+let copyNote = null, copyNoteTimer = 0;
+document.addEventListener("click", (event) => {
+  const link = event.target instanceof Element ? event.target.closest('a[href^="mailto:"]') : null;
+  if (!link) return;
+  const address = decodeURIComponent(link.getAttribute("href").slice(7).split("?")[0]);
+  // Where the browser refuses the copy, the note still shows the address so it can be typed.
+  const copy = navigator.clipboard ? navigator.clipboard.writeText(address).then(() => true, () => false) : Promise.resolve(false);
+  copy.then((copied) => {
+    copyNote?.remove();
+    copyNote = document.createElement("div");
+    copyNote.className = "copy-note";
+    copyNote.setAttribute("role", "status");
+    copyNote.textContent = copied ? `Copied ${address}` : `Email ${address}`;
+    document.body.append(copyNote);
+    const box = link.getBoundingClientRect(), width = copyNote.offsetWidth;
+    copyNote.style.left = `${Math.max(12, Math.min(window.innerWidth - width - 12, box.left + box.width / 2 - width / 2))}px`;
+    copyNote.style.top = `${Math.max(12, box.top - copyNote.offsetHeight - 10)}px`;
+    clearTimeout(copyNoteTimer);
+    copyNoteTimer = setTimeout(() => { copyNote?.remove(); copyNote = null; }, copied ? 3200 : 6000);
+  });
+});
 
 const siteHeader = document.querySelector("[data-site-header]");
 const navToggle = document.querySelector("[data-nav-toggle]");

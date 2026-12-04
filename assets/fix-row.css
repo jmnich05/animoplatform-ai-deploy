@@ -1,0 +1,77 @@
+/* The four fixes on the homepage, as one expanding row. Adapted from the "ExpandableGallery"
+   component on 21st.dev: a row of panels where the active one widens and the rest narrow.
+   That component shows photos and opens them in a lightbox; these panels hold words, so the
+   open panel shows the whole card in place and there is no lightbox.
+
+   Without JavaScript, and below 1000px wide, the cards keep their ordinary grid (site.css) with
+   everything visible. assets/fix-row.js adds .is-row and the spine buttons. */
+.fix-card__cta { align-self: flex-start; margin-top: 20px; }
+.fix-card__spine { display: none; }
+
+@media (min-width: 1000px) {
+  .fix-grid.is-row {
+    --row-gap: 12px;
+    --row-pad: 32px;
+    /* The open panel takes 4 shares of the row and each closed one takes 1. */
+    --row-open: calc((100cqw - 3 * var(--row-gap)) * 4 / 7);
+    display: flex;
+    gap: var(--row-gap);
+    container-type: inline-size;
+  }
+  .is-row .fix-card {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    transition: flex-grow .5s cubic-bezier(.45, 0, .2, 1), background-color .3s ease, box-shadow .3s ease;
+  }
+  .is-row .fix-card.is-open { flex-grow: 4; }
+  .is-row .fix-card:not(.is-open) { background: var(--deep-sage); box-shadow: var(--lift-1); }
+  .is-row .fix-card:nth-child(2):not(.is-open) { background: var(--deep-coral); }
+  .is-row .fix-card:nth-child(3):not(.is-open) { background: var(--sage); }
+  .is-row .fix-card:nth-child(4):not(.is-open) { background: var(--ink); }
+
+  /* The card's own content keeps the open panel's width at all times, so the words never
+     re-wrap while a panel is changing size; a closed panel just clips it and fades it out. */
+  .is-row .fix-card__body {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: var(--row-open);
+    height: 100%;
+    padding: var(--row-pad);
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .is-row .fix-card.is-open .fix-card__body { opacity: 1; transition: opacity .35s ease .22s; }
+
+  /* The spine: what a closed panel shows. It is a real button covering the panel. */
+  .is-row .fix-card__spine {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    padding: 24px 20px;
+    border: 0;
+    background: none;
+    color: var(--paper);
+    text-align: left;
+    cursor: pointer;
+    transition: opacity .3s ease .15s;
+  }
+  .is-row .fix-card.is-open .fix-card__spine { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  .is-row .fix-card__spine:focus-visible { outline: 3px solid var(--marigold); outline-offset: -6px; }
+  .fix-card__spine-top { display: flex; align-items: center; gap: 10px; font: 600 .84rem/1 var(--mono); }
+  .fix-card__spine-top i { font-size: 1.35rem; }
+  .fix-card__spine-num { font: 900 1rem/1 var(--sans); letter-spacing: -.02em; opacity: .75; }
+  .fix-card__spine-title { margin-top: auto; font: 900 clamp(1.25rem, 1.75vw, 1.6rem)/1.02 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+  .fix-card__spine-more { display: inline-flex; align-items: center; gap: 8px; font: 600 .84rem/1 var(--mono); }
+  .fix-card__spine-more i { transition: transform .15s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .is-row .fix-card:not(.is-open):hover .fix-card__spine-more i { transform: translateX(3px); }
+  }
+}

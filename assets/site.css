@@ -846,6 +846,7 @@ body.hero-exploring::before {
   padding: 44px 40px 30px;
   border-radius: 28px;
 }
+.site-header:not(.is-liquid) > .container,
 .site-footer:not(.is-liquid) > .container,
 .glass-material {
   background:
@@ -918,8 +919,42 @@ body.hero-exploring::before {
   .footer-glass__card { grid-column: 1 / -1; grid-row: 2; margin: -18px -12px; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-footer:not(.is-liquid) > .container, .site-footer .glass-material { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .site-header:not(.is-liquid) > .container, .site-footer:not(.is-liquid) > .container, .glass-material { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-footer:not(.is-liquid) > .container, .site-footer .glass-material { background: var(--paper); }
+  .site-header:not(.is-liquid) > .container, .site-footer:not(.is-liquid) > .container, .glass-material { background: var(--paper); }
 }
+
+/* Liquid glass header: the same glass as the footer, as one floating bar. The header's links
+   and button are untouched. The strip around the bar is clear and lets clicks through. */
+.site-header {
+  --glass-blur: 18px;
+  --glass-opacity: .7;
+  --glass-saturation: 1.3;
+  --glass-tint: #fbf5e9;
+  --glass-edge: .8;
+  --glass-distortion: 0;
+  padding-top: 10px;
+  border-bottom: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  overflow-x: clip;
+  pointer-events: none;
+}
+.site-header.is-scrolled { box-shadow: none; }
+.site-header > .container {
+  position: relative;
+  width: min(100% - 40px, calc(var(--container) + 48px));
+  padding: 0 24px;
+  border-radius: 22px;
+  pointer-events: auto;
+}
+.site-header .brand, .site-header .desktop-nav, .site-header .nav-actions { position: relative; z-index: 2; }
+@media (max-width: 720px) {
+  .site-header { padding-top: 8px; }
+  .site-header > .container { width: min(100% - 20px, var(--container)); padding: 0 12px; border-radius: 18px; }
+}
+
+/* The note shown when an email link is clicked and its address copied (site.js). */
+.copy-note { position: fixed; z-index: 1200; max-width: calc(100vw - 24px); padding: 9px 13px; border: 1px solid var(--paper); background: var(--ink); color: var(--paper); font: 600 .84rem/1.3 var(--mono); box-shadow: var(--lift-2); pointer-events: none; }
