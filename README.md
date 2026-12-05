@@ -21,9 +21,9 @@ The site is intentionally static: standalone HTML pages, a shared design system 
 - `/insights/` — proof library and implementation guides
 - `/about/` — founder and company story
 - `/contact/` — booking and direct-email paths
-- `/closer-horizons-data-deletion/` — data deletion instructions for the Closer Horizons Studio app
+- `/closer-horizons-data-deletion/` — data deletion instructions for the Closer Horizons Studio app (left out of `sitemap.xml` on purpose since 2026-12-05; it is not a marketing page)
 
-Retired on 2026-10-28 (301s in `netlify.toml`): `/personal-ai/`, `/ai-coaching/`, `/small-business-ai-consulting/` and `/tools/ai-readiness`. Retired on 2026-10-31: `/insights/practical-ai-for-work-and-family-life/` (301 to `/insights/`), plus the unused People film and personal-AI demo scripts. The About-page launch film was replaced with the 30-second “Be the answer” film.
+Retired on 2026-10-28 (301s in `netlify.toml`): `/personal-ai/`, `/ai-coaching/`, `/small-business-ai-consulting/` and `/tools/ai-readiness`. Since 2026-12-05 `/small-business-ai-consulting/` redirects to `/insights/ai-consulting-louisville-small-business/` instead of `/services/`: Search Console showed both URLs appearing for the same "ai consulting louisville" searches, and the article is the one that ranks. Retired on 2026-10-31: `/insights/practical-ai-for-work-and-family-life/` (301 to `/insights/`), plus the unused People film and personal-AI demo scripts. The About-page launch film was replaced with the 30-second “Be the answer” film.
 
 The phrase featured across the site (closing call to action and footer) is: “Modernize your website. Drive more revenue.”
 
@@ -45,6 +45,8 @@ The footer on every page is a liquid glass panel, also added 2026-12-04: a port 
 - All of it stops for visitors who ask for reduced motion: no edge movement, droplet or ripples, and the backdrop holds one frame.
 
 The 30-second hero film (`assets/films/20261029/hero30.mp4`) is no longer on the homepage because its end card still reads "For e-commerce brands · therapy practices". Campaign films use native playback controls and load on demand. See `docs/website-films.md` for placement, source assets and playback behavior. Motion 13.1.1 handles restrained scroll effects; the sprout illustration on About is a static, fully visible image. Phosphor Icons 2.1.2 provides interface icons.
+
+Search changes on 2026-12-05, from a Search Console review of 2026-09-04 to 2026-12-03 (report in the design workspace at `outputs/search-console-2026-12-05/report.md`): the footer on every page now links Louisville web design, Louisville SEO and, from "Louisville, Kentucky", Louisville digital marketing; the homepage title and description name Louisville and the services; five SEO pages gained one section each for searches already showing in Search Console (counselor SEO, Louisville trades and auto SEO, small business web design in Louisville, AI search in Louisville, conversion optimization in Louisville). These sections sit just above the sage "Who does the work" block and reuse `seo-steps`.
 
 ## Deployment contract
 
