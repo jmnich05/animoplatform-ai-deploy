@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
   <link rel="stylesheet" href="/assets/vendor/phosphor/style.css">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261204-founder">
+  <link rel="stylesheet" href="/assets/site.css?v=20261205-footer2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,6 +62,7 @@
   <link rel="stylesheet" href="/assets/pricing.css?v=20261203-guide">
   <link rel="stylesheet" href="/assets/gradient-hero.css?v=20261204-gradient">
   <link rel="stylesheet" href="/assets/fix-row.css?v=20261204-row">
+  <link rel="stylesheet" href="/assets/compare-board.css?v=20261205">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -178,18 +179,37 @@
           </div>
           <a class="button button--cream" href="/about/">Meet Jonathan <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
         </header>
-        <table class="compare-table" data-reveal>
-          <caption class="visually-hidden">How working with Ánimo compares with a traditional agency</caption>
-          <thead>
-            <tr><td></td><th scope="col">A traditional agency</th><th scope="col">Ánimo</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Who does the work</th><td data-label="A traditional agency">An account manager passes requests to specialists</td><td data-label="Ánimo">The senior person on the call does the work, with a direct line to Jon</td></tr>
-            <tr><th scope="row">Speed</th><td data-label="A traditional agency">Ticket queues and weeks per change</td><td data-label="Ánimo">An AI-assisted build stack ships changes in days, not weeks</td></tr>
-            <tr><th scope="row">Price</th><td data-label="A traditional agency">Retainers sized to cover staff and office</td><td data-label="Ánimo">Three flat monthly plans from $199, published up front</td></tr>
-            <tr><th scope="row">Reporting</th><td data-label="A traditional agency">A monthly PDF</td><td data-label="Ánimo">A live client board with results, notes and ideas</td></tr>
-          </tbody>
-        </table>
+        <div class="cmp-stage" role="table" aria-label="How working with Ánimo compares with a traditional agency" data-compare-board>
+          <div class="cmp-mesh" aria-hidden="true"><span class="cmp-blob cmp-blob--cream"></span><span class="cmp-blob cmp-blob--sage"></span><span class="cmp-blob cmp-blob--marigold"></span><span class="cmp-blob cmp-blob--coral"></span></div>
+          <div class="cmp-glow" aria-hidden="true"></div>
+          <div class="cmp-head" role="row">
+            <div class="cmp-head__blank" role="cell"></div>
+            <div class="cmp-head__agency" role="columnheader">A traditional agency</div>
+            <div class="cmp-head__animo" role="columnheader"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"></div>
+          </div>
+          <div class="cmp-rows" role="rowgroup">
+            <div class="cmp-row is-active" role="row" tabindex="0" data-accent="sage">
+              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Who does the work</span></div>
+              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>An account manager passes requests to specialists.</span></p>
+              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>The senior person on the call does the work, with a direct line to Jon.</span></p>
+            </div>
+            <div class="cmp-row" role="row" tabindex="0" data-accent="marigold">
+              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Speed</span></div>
+              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>Ticket queues and weeks per change.</span></p>
+              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>An AI-assisted build stack ships changes in days, not weeks.</span></p>
+            </div>
+            <div class="cmp-row" role="row" tabindex="0" data-accent="coral">
+              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Price</span></div>
+              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>Retainers sized to cover staff and office.</span></p>
+              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>Three flat monthly plans from $199, published up front.</span></p>
+            </div>
+            <div class="cmp-row" role="row" tabindex="0" data-accent="deep-sage">
+              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Reporting</span></div>
+              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>A monthly PDF.</span></p>
+              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>A live client board with results, notes and ideas.</span></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -229,7 +249,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid"><div class="footer-brand"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"><p>Websites, search and ads that bring small businesses more customers. Based in Louisville, Kentucky. Work directly with founder and CEO Jonathan Nichols.</p><img class="footer-founder" src="/assets/jonathan-nichols-footer-20261204.jpg" alt="Jonathan Nichols, founder and CEO of Ánimo" width="240" height="240" loading="lazy" decoding="async"></div><div class="footer-col"><h2>Services</h2><ul><li><a href="/services/">Services</a></li><li><a href="/small-businesses/">Small businesses</a></li><li><a href="/therapy-practices/">Therapy practices</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/work/">Current and former clients</a></li><li><a href="/contact/">Start a project</a></li></ul></div><div class="footer-col"><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/">Contact</a></li><li><a href="mailto:letsconnect@animoplatform.net">Email Jonathan</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-year></span> Ánimo, LLC · Louisville, Kentucky</span><span>Modernize your website. Drive more revenue.</span></div>
+      <div class="footer-grid"><div class="footer-brand"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"><div class="footer-about"><picture class="footer-founder-frame"><source media="(max-width: 720px)" srcset="/assets/jonathan-nichols-footer-tall-20261205.jpg"><img class="footer-founder" src="/assets/jonathan-nichols-footer-20261204.jpg" alt="Jonathan Nichols, founder and CEO of Ánimo" width="240" height="240" loading="lazy" decoding="async"></picture><p>Websites, search and ads that bring small businesses more customers. Based in Louisville, Kentucky. <strong>Work directly with founder and CEO Jonathan Nichols.</strong></p></div></div><div class="footer-col"><ul aria-label="Services"><li><a href="/services/">Services</a></li><li><a href="/small-businesses/">Small businesses</a></li><li><a href="/therapy-practices/">Therapy practices</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/work/">Current and former clients</a></li><li><a href="/contact/">Start a project</a></li></ul></div><div class="footer-col"><ul aria-label="Company"><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/">Contact</a></li><li><a href="mailto:letsconnect@animoplatform.net">Email Jonathan</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-year></span> Ánimo, LLC · Louisville, Kentucky</span><span>Modernize your website. Drive more revenue.</span></div>
     </div>
   </footer>
   <script type="module" src="/assets/site.js?v=20261204-header"></script>
@@ -239,6 +259,8 @@
     if (hero) mountGradient(hero);
     const fixRow = document.querySelector("[data-fix-row]");
     if (fixRow) import("/assets/fix-row.js?v=20261204-row").then(({ mountFixRow }) => mountFixRow(fixRow)).catch(() => {});
+    const compareBoard = document.querySelector("[data-compare-board]");
+    if (compareBoard) import("/assets/compare-board.js?v=20261205").then(({ mountCompareBoard }) => mountCompareBoard(compareBoard)).catch(() => {});
   </script>
 </body>
 </html>
