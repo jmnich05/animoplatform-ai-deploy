@@ -50,6 +50,8 @@ The 30-second hero film (`assets/films/20261029/hero30.mp4`) is no longer on the
 
 Search changes on 2026-12-05, from a Search Console review of 2026-09-04 to 2026-12-03 (report in the design workspace at `outputs/search-console-2026-12-05/report.md`): the footer on every page now links Louisville web design, Louisville SEO and, from "Louisville, Kentucky", Louisville digital marketing; the homepage title and description name Louisville and the services; five SEO pages gained one section each for searches already showing in Search Console (counselor SEO, Louisville trades and auto SEO, small business web design in Louisville, AI search in Louisville, conversion optimization in Louisville). These sections sit just above the sage "Who does the work" block and reuse `seo-steps`.
 
+Structured data, 2026-12-05: every public page except the data-deletion page and the guide's thank-you page carries JSON-LD. Nodes point at the homepage's `#organization` and `#website` by `@id`; keep that when adding pages. The Organization has a city-level address only, and no phone or `sameAs` profile links yet (waiting on Jon). `llms.txt` at the site root is a plain summary of the site for AI tools: update it when pages or prices change.
+
 ## Deployment contract
 
 - GitHub `main` is the production source of truth.
