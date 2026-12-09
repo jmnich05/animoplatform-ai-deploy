@@ -66,8 +66,8 @@ window.addEventListener("scroll", syncHeader, { passive: true });
 
 function setMenu(open) {
   if (!navToggle || !mobileNav) return;
-  // The menu sheet starts below the header, whatever height it has right now.
-  if (open && siteHeader) root.style.setProperty("--header-h", `${Math.round(siteHeader.getBoundingClientRect().height)}px`);
+  // The menu sheet starts below the header, wherever its bottom edge is right now: at the top of a page the guide bar sits above it.
+  if (open && siteHeader) root.style.setProperty("--header-h", `${Math.round(siteHeader.getBoundingClientRect().bottom)}px`);
   navToggle.setAttribute("aria-expanded", String(open));
   mobileNav.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);

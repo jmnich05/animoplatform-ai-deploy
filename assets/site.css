@@ -1000,3 +1000,21 @@ body.hero-exploring::before {
   .nav-cta__long { display: none; }
   .nav-cta__short { display: inline; }
 }
+
+/* Phone menu (2026-12-08): everything on one screen. The rows share the height that is left under the
+   header, the type scales with the screen height, and the one-line descriptions only show on tall screens. */
+@media (max-width: 1120px) {
+  .mobile-nav { inset: 0 0 auto 0; height: 100vh; height: 100dvh; gap: 14px; padding-top: calc(var(--header-h, 72px) + 10px); padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .mobile-nav__links { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; border-top-width: 2px; }
+  .mobile-nav__links li { flex: 1 1 0; min-height: 40px; max-height: 84px; display: flex; }
+  .mobile-nav__links a { flex: 1; min-height: 0; padding: 4px 2px; gap: 2px 16px; align-content: center; }
+  .mobile-nav__links strong { font-size: clamp(1.12rem, 3vh, 1.55rem); }
+  .mobile-nav__links span { display: none; font-size: .9rem; line-height: 1.2; }
+  .mobile-nav__links i { grid-row: 1; font-size: 1.15rem; }
+  .mobile-nav__foot { flex: none; gap: 10px; }
+  .mobile-nav__cta { min-height: 46px; }
+}
+@media (max-width: 1120px) and (min-height: 860px) {
+  .mobile-nav__links span { display: block; }
+  .mobile-nav__links i { grid-row: 1 / span 2; }
+}
