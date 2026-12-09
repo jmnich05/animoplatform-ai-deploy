@@ -970,3 +970,33 @@ body.hero-exploring::before {
 
 /* The note shown when an email link is clicked and its address copied (site.js). */
 .copy-note { position: fixed; z-index: 1200; max-width: calc(100vw - 24px); padding: 9px 13px; border: 1px solid var(--paper); background: var(--ink); color: var(--paper); font: 600 .84rem/1.3 var(--mono); box-shadow: var(--lift-2); pointer-events: none; }
+
+/* Free check link in the header (2026-12-08): the one bold, coral item in the navigation. */
+.desktop-nav a.nav-free { color: var(--deep-coral); font-weight: 800; }
+.desktop-nav a.nav-free::after { background: var(--deep-coral); }
+.mobile-nav__links a.mobile-nav__free strong { color: var(--deep-coral); }
+
+/* Newsletter signup in the footer (2026-12-08): a Netlify form named "newsletter". */
+.footer-news { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 52px; align-items: center; padding: 34px 0; border-bottom: 1px solid rgba(47,47,44,.2); }
+.footer-news h2 { margin: 0 0 6px; color: var(--ink); font: 800 1.25rem/1.15 var(--sans); letter-spacing: 0; }
+.footer-news p { margin: 0; }
+.footer-news__copy p { max-width: 44ch; font-size: .97rem; line-height: 1.5; }
+.footer-news__label { display: block; margin-bottom: 6px; color: var(--ink); font: 600 .84rem/1.2 var(--sans); }
+.footer-news__row { display: flex; gap: 8px; }
+.footer-news__row input { flex: 1; min-width: 0; padding: 13px 14px; border: 1px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: 400 1rem/1.2 var(--sans); }
+.footer-news__row input:focus-visible { outline: 2px solid var(--deep-coral); outline-offset: 2px; }
+.footer-news__row .button { flex: none; }
+.footer-news p.footer-news__note { margin-top: 8px; color: var(--charcoal); font: 500 .8rem/1.4 var(--sans); }
+@media (max-width: 860px) { .footer-news { grid-template-columns: 1fr; } }
+@media (max-width: 420px) { .footer-news__row { flex-direction: column; } .footer-news__row .button { width: 100%; justify-content: center; } }
+/* Eight links: between the phone menu and full width, tighten the links so the button stays on one line. */
+@media (min-width: 1121px) and (max-width: 1400px) {
+  .desktop-nav a { padding-inline: 8px; }
+  .desktop-nav a::after { left: 8px; right: calc(100% - 8px); }
+  .desktop-nav a:hover::after, .desktop-nav a[aria-current="page"]::after { right: 8px; }
+  .site-header .nav-cta { white-space: nowrap; }
+}
+@media (min-width: 1121px) and (max-width: 1220px) {
+  .nav-cta__long { display: none; }
+  .nav-cta__short { display: inline; }
+}
