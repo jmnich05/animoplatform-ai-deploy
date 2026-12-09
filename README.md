@@ -12,7 +12,7 @@ The site is intentionally static: standalone HTML pages, a shared design system 
 
 ## Current site architecture
 
-- `/` — short homepage for small businesses, built around the four problems Ánimo solves; the hero is a live Ánimo-coloured gradient
+- `/` — short homepage for small businesses, built around the four problems Ánimo solves; the hero is a 3D turntable of the four fixes (see "Homepage, 2026-12-08" below)
 - `/small-businesses/` — the work shown step by step on Tanager Auto Works, an auto shop made up for the page (keywords, SEO pages, booking flow, ads); see the note below
 - `/therapy-practices/` — therapy and mental-health practices (HIPAA-aware wording; client-approved clinical facts only)
 - `/services/` — websites, search and ads for small businesses, organised by the same four fixes (was `/web-commerce/` until 2026-11-20)
@@ -26,6 +26,15 @@ The site is intentionally static: standalone HTML pages, a shared design system 
 - `/closer-horizons-data-deletion/` — data deletion instructions for the Closer Horizons Studio app (left out of `sitemap.xml` on purpose since 2026-12-05; it is not a marketing page)
 
 Retired on 2026-10-28 (301s in `netlify.toml`): `/personal-ai/`, `/ai-coaching/`, `/small-business-ai-consulting/` and `/tools/ai-readiness`. Since 2026-12-05 `/small-business-ai-consulting/` redirects to `/insights/ai-consulting-louisville-small-business/` instead of `/services/`: Search Console showed both URLs appearing for the same "ai consulting louisville" searches, and the article is the one that ranks. Retired on 2026-10-31: `/insights/practical-ai-for-work-and-family-life/` (301 to `/insights/`), plus the unused People film and personal-AI demo scripts. The About-page launch film was replaced with the 30-second “Be the answer” film.
+
+Homepage, 2026-12-08 (Jon approved the design on a separate proposal site first). `index.html` is now a standalone page: it carries its own inline styles, header and footer and does **not** load `assets/site.css`, `site.js` or the glass header and footer, so it looks different from every other page until they are brought in line. What to know:
+
+- The four fixes on the homepage are now **Traffic, Website, Reputation, What’s next**. "Foot traffic" was folded into Traffic and the second fix is website design and UX for conversion. `/services/` still uses the older four (with Foot traffic).
+- The hero is a three.js turntable (`assets/vendor/three/`, already in the repo) on a studio backdrop (`assets/hero/animo-studio-stage-20261208.jpg`). One model per fix, built in code. It turns every 6 seconds, by clicking the four text tabs, or by dragging or swiping sideways; up and down still scrolls. With reduced motion it does not turn by itself. Without WebGL it shows `assets/hero/animo-studio-still-20261208.jpg`.
+- Type is Outfit (headings and hero) and Inter (body), self-hosted in `assets/fonts/`. Headings are light with one bold phrase.
+- The two client cards play looping silent clips recorded from the client sites on 2026-12-08 (`assets/clients/*-20261208.mp4`): a scroll down the Closer Horizons About page and the Acadia "Find your fit" filter. Closer Horizons launches a new site in mid-December; re-record that clip afterwards.
+- Analytics, the Meta pixel, the canonical and social tags and the JSON-LD were carried over unchanged. CTA clicks keep the `data-track` names, with `home_fix_website` in place of `home_fix_foot_traffic` and `hero_fix_1` to `hero_fix_4` for the hero links.
+- The paragraphs below about the gradient hero, the expanding fix row and the glass header and footer still describe the other pages and the files in `assets/`; the homepage no longer uses them.
 
 The phrase featured across the site (closing call to action and footer) is: “Modernize your website. Drive more revenue.”
 
