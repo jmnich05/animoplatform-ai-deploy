@@ -1018,3 +1018,26 @@ body.hero-exploring::before {
   .mobile-nav__links span { display: block; }
   .mobile-nav__links i { grid-row: 1 / span 2; }
 }
+
+/* Shorter footer (2026-12-08, Jon's request): the founder photo and blurb are gone. The logo sits on its own
+   row above the two link lists, at every width, and the newsletter signup stays below them. */
+.site-footer .footer-grid { grid-template-columns: 2fr 1fr; gap: 46px 52px; padding-bottom: 40px; }
+.site-footer .footer-brand { grid-area: 1 / 1 / auto / -1; }
+.site-footer .footer-brand + .footer-col { grid-area: 2 / 1; }
+.site-footer .footer-col + .footer-col { grid-area: 2 / 2; }
+.site-footer .footer-glass__card { grid-column: 1 / -1; grid-row: 2; }
+.site-footer .footer-brand + .footer-col ul { grid-template-columns: 1fr 1fr; column-gap: 32px; }
+@media (max-width: 720px) {
+  .site-footer .footer-grid { grid-template-columns: 1.35fr 1fr; gap: 30px 16px; padding-bottom: 30px; }
+  .site-footer .footer-brand + .footer-col ul { grid-template-columns: 1fr; }
+  .site-footer .footer-col ul { gap: 10px; }
+  .site-footer .footer-brand img { width: 150px; }
+  .site-footer { padding: 28px 0; }
+  .site-footer > .container { padding: 24px 22px 16px; }
+  .footer-news { padding: 22px 0; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  .footer-news__form { min-width: 0; }
+  .footer-news__copy p { font-size: .9rem; }
+  .footer-news__row { flex-direction: row; }
+  .footer-news__row .button { width: auto; padding-inline: 16px; }
+  .site-footer .footer-bottom { gap: 4px; padding-top: 18px; }
+}
