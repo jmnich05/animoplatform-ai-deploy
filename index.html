@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -17,11 +17,7 @@
   <meta property="og:image" content="https://animoplatform.net/assets/hero/animo-gradient-share-20261204.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="More traffic. More bookings. More revenue. Ánimo, for small businesses.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/animo-app-icon.svg">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://www.google-analytics.com" crossorigin>
-  <link rel="stylesheet" href="/assets/vendor/phosphor/style.css">
-  <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css?v=20261205-footer2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,208 +101,693 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/assets/pricing.css?v=20261203-guide">
-  <link rel="stylesheet" href="/assets/gradient-hero.css?v=20261204-gradient">
-  <link rel="stylesheet" href="/assets/fix-row.css?v=20261204-row">
-  <link rel="stylesheet" href="/assets/compare-board.css?v=20261205">
+  <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* The homepage carries its own styles; it does not load assets/site.css. Fonts are self-hosted. */
+  @font-face { font-family: "Outfit"; src: url(/assets/fonts/outfit-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url(/assets/fonts/inter-latin-wght-normal.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+  /* Layout and type from taste/bose; every colour from the Ánimo brand kit. */
+  :root {
+    --sage: #7A8C5D; --deep-sage: #4A5D3A; --cream: #F5EBD8; --coral: #E8826B;
+    --marigold: #F5A623; --deep-coral: #C85A3D; --charcoal: #2F2F2C;
+    --ground: var(--cream); --ink: var(--charcoal);
+    --ink-soft: rgba(47,47,44,.78);
+    --tile: rgba(255,255,255,.72);
+    --line: rgba(47,47,44,.2);
+    --head: "Antonio", "Impact", sans-serif;
+    --sans: "Inter", system-ui, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --geo: "Outfit", "Inter", system-ui, sans-serif;
+    --pad: clamp(20px, 2.8vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/27px var(--sans); letter-spacing: -.02em; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--deep-sage); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--cream); padding: 12px 16px; z-index: 10; }
+  .skip:focus { left: 0; }
+
+  h1, h2, .h2 { font: 300 clamp(34px, 4vw, 56px)/1.08 var(--geo); letter-spacing: -.025em; margin: 0; text-wrap: balance; }
+  h1 em, h2 em, h3 em { font-style: normal; font-weight: 700; }
+  h3 { font: 600 24px/30px var(--geo); letter-spacing: -.015em; margin: 0; }
+  .eye { font: 500 15px/20px var(--geo); letter-spacing: 0; margin: 0 0 12px; }
+  .fine { font: 400 12px/16px var(--sans); letter-spacing: 0; color: var(--ink-soft); }
+  .lead { font: 500 clamp(19px, 1.8vw, 24px)/1.5 var(--sans); margin: 12px 0 24px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; border: 0; border-radius: 0;
+         font: 500 16px/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; cursor: pointer; text-align: center; }
+  .btn.dark { background: var(--charcoal); color: var(--cream); }
+  .btn.dark:hover { background: var(--deep-sage); }
+  .btn.light { background: var(--cream); color: var(--charcoal); }
+  .btn.light:hover { background: #fff; }
+  .btn.sage { background: var(--deep-sage); color: var(--cream); }
+  .btn.sage:hover { background: var(--charcoal); }
+  .link { display: inline-flex; align-items: center; gap: 6px; font: 500 16px/1.3 var(--sans); letter-spacing: .02em; color: var(--deep-sage); text-decoration: none; }
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link svg { flex: none; }
+  .on-colour :focus-visible { outline-color: var(--cream); }
+
+  /* Header */
+  .ann { min-height: 40px; display: flex; flex-wrap: wrap; gap: 0 6px; align-items: center; justify-content: center; padding: 8px var(--pad); font: 500 13px/18px var(--sans); letter-spacing: 0; text-align: center; }
+  .ann { background: var(--deep-sage); color: var(--cream); }
+  .bar { min-height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 0 var(--pad); border-bottom: 1px solid var(--line); background: var(--ground); position: sticky; top: 0; z-index: 5; }
+  .bar nav { display: flex; gap: 22px; }
+  .bar nav a { font: 400 15px/1 var(--sans); letter-spacing: 0; text-transform: uppercase; text-decoration: none; }
+  .bar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .bar nav a.hot { color: var(--deep-coral); font-weight: 600; }
+  .logo img { height: 44px; width: auto; }
+  .bar .right { display: flex; justify-content: flex-end; }
+  @media (max-width: 860px) {
+    .bar { grid-template-columns: auto 1fr; padding-top: 12px; }
+    .bar nav { grid-column: 1 / -1; order: 3; gap: 20px; overflow-x: auto; padding: 4px 0 14px; white-space: nowrap; }
+    .logo { order: -1; }
+  }
+
+  /* Hero: a studio stage with a 3D turntable of the four fixes. One geometric sans, light with a single bold word. */
+  .hero { position: relative; overflow: hidden; color: var(--cream); min-height: min(calc(100vh - 142px), 860px); background: var(--deep-sage); display: flex; flex-direction: column; font-family: var(--geo); letter-spacing: 0; }
+  .hero .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+  .hero .floor { position: absolute; inset: 0; background:
+      linear-gradient(90deg, rgba(52,66,40,.9) 0%, rgba(52,66,40,.58) 36%, rgba(52,66,40,0) 62%),
+      linear-gradient(180deg, rgba(47,47,44,0) 55%, rgba(47,47,44,.5) 100%); }
+  .hero .stage3d { position: absolute; top: 0; right: 0; bottom: 70px; width: 60%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .hero .stage3d.dragging { cursor: grabbing; }
+  .hero .stage3d canvas { display: block; width: 100%; height: 100%; }
+  .hero .hint { position: absolute; right: var(--pad); top: 22px; margin: 0; font: 400 14px/18px var(--geo); color: rgba(245,235,216,.7); pointer-events: none; transition: opacity .4s; }
+  .hero .copy, .hero .fix, .hero .acts { position: relative; width: min(44%, 640px); margin-left: var(--pad); pointer-events: none; }
+  .hero a, .hero button { pointer-events: auto; }
+  .hero .copy { margin-top: auto; padding-top: 28px; }
+  .hero .eye { margin: 0 0 18px; font: 400 15px/20px var(--geo); letter-spacing: 0; text-transform: none; color: rgba(245,235,216,.72); }
+  .hero h1 { font: 300 clamp(46px, min(6vw, 8.5vh), 92px)/1.04 var(--geo); letter-spacing: -.025em; text-wrap: nowrap; }
+  .hero h1 span { display: block; }
+  .hero h1 b { font-weight: 700; letter-spacing: -.03em; }
+
+  /* the active fix: one bold line, one light paragraph, one marigold link */
+  .hero .fix { margin-top: clamp(22px, 4vh, 40px); }
+  .hero .fix .t { margin: 0 0 8px; font: 600 clamp(22px, 2vw, 28px)/1.2 var(--geo); letter-spacing: -.015em; text-wrap: nowrap; }
+  .hero .fix .d { margin: 0 0 10px; max-width: 30em; min-height: 56px; font: 300 18px/28px var(--geo); color: rgba(245,235,216,.9); }
+  .hero .fix .more { display: inline-flex; gap: 8px; font: 500 17px/24px var(--geo); color: var(--marigold); text-decoration: none; }
+  .hero .fix .more:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .hero .fix .more span { transition: transform .2s; } .hero .fix .more:hover span { transform: translateX(4px); }
+  .hero .fix.swap > * { animation: pillar-in .5s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .fix.swap > :nth-child(2) { animation-delay: .05s; } .hero .fix.swap > :nth-child(3) { animation-delay: .1s; }
+  @keyframes pillar-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .hero .acts { margin-top: 22px; margin-bottom: 20px; }
+  .hero .acts .btn { font: 500 16px/1.2 var(--geo); letter-spacing: 0; text-transform: none; background: none; color: var(--cream); border: 1.5px solid var(--marigold); border-radius: 26px; padding: 8px 26px; }
+  .hero .acts .btn:hover { background: var(--marigold); color: var(--charcoal); }
+
+  /* four plain text tabs on one hairline, 25% each; the active one carries the line */
+  .hero .quarters { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 var(--pad); }
+  .hero .quarters button { position: relative; min-height: 60px; padding: 0 8px 14px; border: 0; border-bottom: 1px solid rgba(245,235,216,.28); border-radius: 0; background: none; color: rgba(245,235,216,.55); font: 400 clamp(15px, 1.35vw, 19px)/1.2 var(--geo); text-align: center; cursor: pointer; transition: color .25s; }
+  .hero .quarters .sm { display: none; }
+  .hero .quarters button:hover { color: var(--cream); }
+  .hero .quarters button[aria-pressed="true"] { color: var(--cream); font-weight: 600; }
+  .hero .quarters button::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 3px; width: 100%; background: var(--cream); transform: scaleX(0); transform-origin: left; }
+  .hero .quarters button[aria-pressed="true"]::after { transform: scaleX(1); }
+  .hero.auto .quarters button[aria-pressed="true"]::after { animation: quarter-fill var(--dwell, 6s) linear both; }
+  @keyframes quarter-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero .quarters button:focus-visible { outline: 2px solid var(--marigold); outline-offset: -2px; }
+
+  @media (max-width: 860px) {
+    /* phone: headline, then the turntable you swipe, then the four tabs right under it, then the active fix */
+    .hero { min-height: 0; }
+    .hero .shot, .hero .floor { display: none; }
+    .hero .copy, .hero .fix, .hero .acts { width: auto; margin-left: 0; padding-left: var(--pad); padding-right: var(--pad); }
+    .hero .copy { order: 1; margin-top: 0; padding-top: 30px; }
+    .hero h1 { font-size: clamp(42px, 13vw, 60px); }
+    .hero .stage3d { order: 2; position: relative; width: 100%; height: min(80vw, 400px); bottom: auto;
+      background: linear-gradient(180deg, var(--deep-sage) 0%, rgba(74,93,58,0) 22%, rgba(74,93,58,0) 80%, var(--deep-sage) 100%), url(/assets/hero/animo-studio-stage-20261208.jpg) 63% 78% / 230% auto no-repeat; }
+    .hero .hint { top: auto; bottom: 14px; right: 0; left: 0; text-align: center; }
+    .hero .quarters { order: 3; }
+    .hero .quarters button { min-height: 44px; padding: 0 2px 12px; font-size: 14px; }
+    .hero .quarters .lg { display: none; } .hero .quarters .sm { display: inline; }
+    .hero .fix { order: 4; margin-top: 0; padding-top: 26px; }
+    .hero .fix .t { text-wrap: balance; white-space: normal; }
+    .hero .acts { order: 5; margin-bottom: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero .fix.swap > *, .hero.auto .quarters button[aria-pressed="true"]::after { animation: none !important; } .hero .quarters button[aria-pressed="true"]::after { transform: scaleX(1); } }
+
+  .switch { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: center; padding: 8px var(--pad); background: var(--charcoal); color: var(--cream); font: 500 12px/16px var(--sans); letter-spacing: 0; }
+  .switch a[aria-current] { text-decoration: none; font-weight: 600; color: var(--marigold); }
+
+  /* Sections */
+  section { padding: clamp(56px, 7vw, 96px) var(--pad); }
+  .head { display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 24px 40px; align-items: end; margin-bottom: 40px; }
+  .head p { margin: 0; max-width: 56ch; }
+  @media (max-width: 860px) { .head { grid-template-columns: 1fr; } }
+
+  .tiles { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile { background: var(--tile); padding: 24px; display: flex; flex-direction: column; }
+  .disc { width: 96px; height: 96px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; margin-bottom: 28px; }
+  .pill { align-self: flex-start; font: 500 14px/1 var(--sans); letter-spacing: 0; padding: 6px 11px; border-radius: 20px; background: var(--charcoal); color: var(--cream); margin-bottom: 14px; }
+  .pill.sage { background: var(--deep-sage); }
+  .pill.coral { background: var(--coral); color: var(--charcoal); }
+  .pill.gold { background: var(--marigold); color: var(--charcoal); }
+  .tile h3 { margin-bottom: 16px; }
+  .tile dl { margin: 0 0 18px; }
+  .tile dt { font: 600 13px/18px var(--sans); letter-spacing: 0; text-transform: uppercase; color: var(--ink-soft); }
+  .tile dd { margin: 2px 0 14px; font-size: 16px; line-height: 24px; }
+  .tile .stat { font: 300 48px/1 var(--geo); letter-spacing: -.03em; color: var(--deep-sage); margin: 0 0 6px; }
+  .tile .with { font-size: 13px; line-height: 19px; letter-spacing: 0; color: var(--ink-soft); margin: 0 0 20px; }
+  .tile .link { margin-top: auto; }
+  @media (max-width: 1100px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .tiles { grid-template-columns: 1fr; } }
+  .note { margin: 24px 0 0; max-width: 90ch; }
+  .who { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: baseline; justify-content: space-between; }
+  .who p { margin: 0; max-width: 60ch; }
+
+  /* Pricing */
+  .pricing { background: #fff; }
+  .pricing .tile { background: var(--cream); }
+  .free { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 40px; align-items: center; background: var(--deep-sage); color: var(--cream); padding: 28px; margin-bottom: 8px; }
+  .free h3 { margin: 0 0 8px; }
+  .free p { margin: 0; max-width: 70ch; font-size: 16px; line-height: 24px; }
+  .free .eye { color: var(--marigold); font-weight: 600; }
+  @media (max-width: 760px) { .free { grid-template-columns: 1fr; } }
+  .plans { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 980px) { .plans { grid-template-columns: 1fr; } }
+  .plan .price { font: 300 54px/48px var(--geo); letter-spacing: -.03em; margin: 0; }
+  .plan .price small { font: 400 16px/24px var(--sans); letter-spacing: -.02em; }
+  .plan .sub { font-weight: 500; margin: 14px 0 18px; }
+  .plan ul { list-style: none; margin: 0 0 24px; padding: 0; font-size: 16px; line-height: 24px; }
+  .plan li { padding: 10px 0 10px 26px; border-top: 1px solid var(--line); position: relative; }
+  .plan li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 12px; height: 7px; border-left: 2px solid var(--deep-sage); border-bottom: 2px solid var(--deep-sage); transform: rotate(-45deg); }
+  .plan li.plus { font-weight: 600; padding-left: 0; }
+  .plan li.plus::before { display: none; }
+  .plan .btn { margin-top: auto; }
+
+  /* Compare */
+  .cmp { width: 100%; border-collapse: collapse; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 18px 20px 18px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 26px; }
+  .cmp thead th { border-top: 0; font: 400 14px/16px var(--sans); letter-spacing: 0; text-transform: uppercase; color: var(--ink-soft); }
+  .cmp tbody th { font: 600 20px/26px var(--geo); letter-spacing: -.01em; width: 22%; }
+  .cmp td:last-child { font-weight: 500; background: var(--tile); padding-left: 20px; }
+  .cmp thead th:last-child { padding-left: 20px; color: var(--deep-sage); font-weight: 600; }
+  @media (max-width: 760px) {
+    .cmp thead { display: none; }
+    .cmp tr { display: block; border-top: 1px solid var(--line); padding: 16px 0; }
+    .cmp th, .cmp td, .cmp tbody th { display: block; border: 0; padding: 4px 0; width: auto; }
+    .cmp td::before { content: attr(data-l); display: block; font: 600 12px/16px var(--sans); letter-spacing: 0; text-transform: uppercase; color: var(--ink-soft); }
+    .cmp td:last-child { padding: 12px; margin-top: 8px; }
+  }
+  .jon { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .jon img { width: 72px; height: 72px; border-radius: 50%; }
+
+  /* Clients */
+  .work { background: #fff; }
+  .clients { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .clients { grid-template-columns: 1fr; } }
+  .client { background: var(--cream); padding: 12px 12px 24px; }
+  .client .clip { display: block; margin-bottom: 20px; overflow: hidden; background: #fff; }
+  .client video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .client .clip:hover video { transform: scale(1.015); }
+  .client .clip:focus-visible { outline: 2px solid var(--deep-sage); outline-offset: 3px; }
+  .client h3 { margin: 0 12px 8px; }
+  .client p { margin: 0 12px 14px; font-size: 16px; line-height: 24px; }
+  .client .link { margin: 0 12px; }
+
+  /* Steps */
+  .steps { display: grid; gap: 40px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+  .steps .disc { width: 120px; height: 120px; background: var(--tile); margin-bottom: 32px; }
+  .steps h3 { margin-bottom: 16px; }
+  .steps p { margin: 0; }
+
+  /* Closing band */
+  .band { position: relative; overflow: hidden; background: var(--charcoal); color: var(--cream); padding: clamp(64px, 9vw, 120px) var(--pad) var(--pad); }
+  .band .rib { position: absolute; top: 0; right: 0; width: 58%; height: 100%; }
+  @media (max-width: 860px) { .band .rib { display: none; } }
+  .band .copy { position: relative; width: min(100%, 620px); }
+  .band .eye { color: var(--marigold); font-weight: 600; }
+
+  footer { background: var(--cream); color: var(--charcoal); padding: 56px var(--pad) 32px; font-size: 16px; line-height: 24px; }
+  footer .cols { display: grid; gap: 32px 40px; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 760px) { footer .cols { grid-template-columns: 1fr; } }
+  footer .mark { width: 170px; height: auto; margin-bottom: 16px; }
+  footer p { margin: 0 0 8px; max-width: 44ch; }
+  footer h4 { font: 400 14px/16px var(--sans); letter-spacing: 0; text-transform: uppercase; margin: 0 0 14px; opacity: .86; }
+  footer ul { list-style: none; margin: 0; padding: 0; }
+  footer li { margin-bottom: 8px; }
+  footer a { text-decoration: none; }
+  footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  footer .fine { max-width: none; color: var(--ink-soft); margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <a class="guide-bar" href="/guides/google-search-2027/" data-track="guide_bar"><span class="guide-bar__tag">Free guide</span><span class="guide-bar__text"><span class="guide-bar__long">How Google Search is changing in 2027, and what to fix on your website.</span><span class="guide-bar__short">Google Search is changing in 2027 <i class="ph ph-arrow-right" aria-hidden="true"></i></span></span><span class="guide-bar__cta">Get the guide <i class="ph ph-arrow-right" aria-hidden="true"></i></span></a>
-  <header class="site-header" data-site-header><div class="container nav-wrap"><a class="brand" href="/" aria-label="Ánimo home"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"></a><nav class="desktop-nav" aria-label="Primary navigation"><a href="/services/">Services</a><a href="/small-businesses/">Small businesses</a><a href="/therapy-practices/">Therapy practices</a><a href="/pricing/">Pricing</a><a href="/work/">Work</a><a href="/about/">About</a><a href="/insights/">Insights</a></nav><div class="nav-actions"><a class="button button--sage nav-cta" href="/contact/" data-track="nav_contact"><span class="nav-cta__long">Start a conversation</span><span class="nav-cta__short">Let’s talk</span></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle><i class="ph ph-list" aria-hidden="true"></i><span data-nav-toggle-label>Menu</span></button></div></div></header>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-mobile-nav><ul class="mobile-nav__links"><li><a href="/services/"><strong>Services</strong><span>Websites, search and ads that bring customers in</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/small-businesses/"><strong>Small businesses</strong><span>The work, shown on an example shop</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/therapy-practices/"><strong>Therapy practices</strong><span>The right clients, booked privately</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/pricing/"><strong>Pricing</strong><span>Three plans, from $199 a month</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/work/"><strong>Work</strong><span>Current and former clients</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/about/"><strong>About</strong><span>Meet Jonathan, who does the work</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li><li><a href="/insights/"><strong>Insights</strong><span>Guides on search, websites and ads</span><i class="ph ph-arrow-right" aria-hidden="true"></i></a></li></ul><div class="mobile-nav__foot"><a class="button mobile-nav__cta" href="/contact/" data-track="mobile_nav_contact">Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a><a class="mobile-nav__email" href="mailto:letsconnect@animoplatform.net"><i class="ph ph-envelope-simple" aria-hidden="true"></i> letsconnect@animoplatform.net</a></div></nav>
 
-  <main id="main">
-    <section class="hero hero--gradient" data-gradient-hero>
-      <div class="container hero-gradient__inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Louisville, Kentucky boutique marketing studio · From $199 a month</p>
-          <h1 class="hero-headline">
-            <span class="hero-headline__setup">For small businesses</span>
-            <span class="hero-headline__statement"><span>More traffic.</span> <span>More bookings.</span> <span>More revenue.</span></span>
-          </h1>
-          <p>Websites, search and ads that bring small businesses more customers, online and through the door.</p>
-          <div class="hero-actions">
-            <a class="button" href="/contact/" data-track="hero_contact">Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-            <a class="button button--dark" href="#four-fixes" data-track="hero_four_fixes">See the four fixes <span aria-hidden="true">↓</span></a>
-          </div>
-          <p class="hero-note"><i class="ph ph-check" aria-hidden="true"></i> <span>Plans from <strong>$199 a month</strong>. The AI Search Visibility Check is free. <a href="#pricing" data-track="hero_pricing">See pricing</a></span></p>
-        </div>
-      </div>
-    </section>
+<div class="ann on-colour">
+  <span>Free guide: how Google Search is changing in 2027, and what to fix on your website.</span>
+  <a data-track="guide_bar" href="/guides/google-search-2027/">Get the guide</a>
+</div>
 
-    <section class="section section--paper" id="four-fixes" aria-labelledby="fixes-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <div class="section-head__copy">
-            <h2 class="section-title" id="fixes-title">Four problems small businesses bring us.</h2>
-            <p class="section-lede">Here is what each one looks like, and what Ánimo brings in its place. You watch the results on your own live client board.</p>
-          </div>
-          <a class="button button--cream" href="/services/" data-track="home_services">How the work is done <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </header>
-        <div class="fix-grid" data-fix-row>
-          <article class="fix-card" data-reveal>
-            <div class="fix-card__top"><span class="tag"><i class="ph ph-chart-line-up" aria-hidden="true"></i> Traffic that converts</span></div>
-            <h3>More eyes, more bookings.</h3>
-            <dl class="fix-pair">
-              <div><dt>The problem</dt><dd>Not enough people find you online, and too few of the ones who do ever book, call or buy.</dd></div>
-              <div><dt>What we bring</dt><dd>More of the right visitors, and a site that turns them into bookings, consultations and sales.</dd></div>
-            </dl>
-            <p class="fix-stat"><strong>1.5–3×</strong><span>the traffic and conversions to expect in your first 12 months</span></p>
-            <p class="fix-card__work">Website · SEO · Google and Meta ads · Conversion tracking</p>
-            <a class="button fix-card__cta" href="/services/conversion-optimization/" data-track="home_fix_traffic">Turn more visits into bookings <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="fix-card" data-reveal>
-            <div class="fix-card__top"><span class="tag"><i class="ph ph-map-pin" aria-hidden="true"></i> Foot traffic</span></div>
-            <h3>More people through your door.</h3>
-            <dl class="fix-pair">
-              <div><dt>The problem</dt><dd>Website sessions don’t pay the bills. Attention online has to turn into people at your location.</dd></div>
-              <div><dt>What we bring</dt><dd>Local search, Google Maps and ads built to send people to you in person, and to grow sales and revenue, not just sessions.</dd></div>
-            </dl>
-            <p class="fix-card__work">Google Business Profile · Maps and local SEO · Local ads · Call and direction tracking</p>
-            <a class="button fix-card__cta" href="/services/seo-packages/" data-track="home_fix_foot_traffic">Bring more people in <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="fix-card" data-reveal>
-            <div class="fix-card__top"><span class="tag"><i class="ph ph-handshake" aria-hidden="true"></i> Reputation</span></div>
-            <h3>A name people trust.</h3>
-            <dl class="fix-pair">
-              <div><dt>The problem</dt><dd>When someone looks you up, what they find is thin, out of date or different from one place to the next.</dd></div>
-              <div><dt>What we bring</dt><dd>A stronger brand and reputation everywhere people check: Google, reviews, directories and AI search tools.</dd></div>
-            </dl>
-            <p class="fix-card__work">Reviews · Listings · Brand and content · AI search visibility</p>
-            <a class="button fix-card__cta" href="/contact/" data-track="home_fix_reputation">Build a name people trust <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </article>
-          <article class="fix-card" data-reveal>
-            <div class="fix-card__top"><span class="tag"><i class="ph ph-sun-horizon" aria-hidden="true"></i> What’s next</span></div>
-            <h3>Ready for what’s next.</h3>
-            <dl class="fix-pair">
-              <div><dt>The problem</dt><dd>Most small-business sites were built for the way people searched five years ago.</dd></div>
-              <div><dt>What we bring</dt><dd>A site and a business tuned for search as it works today, and ready for the next 1 to 3 years, as AI agents do more of the searching and recommending.</dd></div>
-            </dl>
-            <p class="fix-card__work">Structured data · Plain answers · Agent-ready booking and contact</p>
-            <a class="button fix-card__cta" href="/services/ai-search-optimization/" data-track="home_fix_next">Get ready for AI search <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-          </article>
-        </div>
-        <p class="fix-note">The 1.5 to 3× range comes from the website sessions and conversions Ánimo clients have seen so far. It is what we plan for, not a guarantee: your starting point and your market set the pace.</p>
-        <div class="fit-strip" data-reveal>
-          <p class="eyebrow eyebrow--sage">Who it’s for</p>
-          <p class="fit-strip__copy">Small businesses with a website and room to grow: local shops, practices, studios and service businesses. <a href="/small-businesses/" data-track="home_smallbiz_link">See the work on an example shop.</a></p>
-          <a class="button button--text" href="/therapy-practices/" data-track="home_practice_link">Run a therapy practice? Start here <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
+<header class="bar">
+  <nav aria-label="Main">
+    <a href="/services/">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#work">Work</a>
+    <a href="/about/">About</a>
+    <a class="hot" href="/contact/#check">Free check</a>
+  </nav>
+  <a class="logo" href="/" aria-label="Ánimo home"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="156" height="44"></a>
+  <div class="right"><a data-track="nav_contact" class="btn dark" href="/contact/">Let’s talk</a></div>
+</header>
 
-<section class="section section--sage" id="pricing" aria-labelledby="pricing-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <div class="section-head__copy">
-            <h2 class="section-title" id="pricing-title">Three plans. One flat price a month.</h2>
-            <p class="section-lede">You should know what this costs before you pick up the phone. Choose the plan that fits the budget. Each one includes everything in the plan before it.</p>
-          </div>
-          <a class="button" href="/pricing/" data-track="home_pricing_page">Compare the plans <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </header>
-        <div class="free-band" data-reveal><p class="free-band__label">Free, before any plan</p><p class="free-band__item"><strong>The AI Search Visibility Check</strong>A written report within 2 business days: how you show up in Google, ChatGPT and other AI answers, and what fixing the gaps could return. Limited to 10 a month.</p><p class="free-band__item"><strong>An optional 30-minute call</strong>Talk the report through with Jonathan, if you want to.</p><a class="button button--dark" href="/contact/#check" data-track="home_free_call">Get the free check <i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>
-        <div class="plan-grid">
-          <article class="plan plan--care" data-reveal><h3 class="plan__name">Care</h3><p class="plan__price"><strong>$199</strong><span>a month</span></p><p class="plan__for">Keep the site healthy and know your numbers.</p><ul class="plan__list"><li><i class="ph ph-check" aria-hidden="true"></i><span>A one-hour data review with you every month: your metrics, your progress and open Q&amp;A</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Your own Ánimo Hub dashboard, with all your analytics in one place</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>A project board, meeting notes, and a running list of ideas and process improvements</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Website maintenance: leaks, glitches and bugs fixed</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Your site kept tuned for Google and AI search</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Light website work, such as new pages and homepage updates</span></li></ul><a class="button button--sage" href="/contact/" data-track="home_plan_care">Start with Care <i class="ph ph-arrow-right" aria-hidden="true"></i></a></article>
-          <article class="plan plan--growth" data-reveal><h3 class="plan__name">Growth</h3><p class="plan__price"><strong>$499</strong><span>a month</span></p><p class="plan__for">Build the site, the search presence and the reputation.</p><p class="plan__inherits">Everything in Care, plus</p><ul class="plan__list"><li><i class="ph ph-check" aria-hidden="true"></i><span>Full website development, including future projects</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>A new website live within 14 days of kickoff</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>End-to-end conversion work, with UX improvements across your site</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>New brand assets: brand kits, logos, animations and images</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Deeper organic SEO work and keyword gap analysis</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Structured data and tuning for AI tools such as ChatGPT and Gemini, so you show up in AI answers and agent searches</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Reputation management across Google Business Profile, ChatGPT and Apple</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>A monthly red-flag report on anything hurting your reputation</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>A site and a business kept ready for what comes next</span></li></ul><a class="button" href="/contact/" data-track="home_plan_growth">Start with Growth <i class="ph ph-arrow-right" aria-hidden="true"></i></a></article>
-          <article class="plan plan--ads" data-reveal><h3 class="plan__name">Growth + Ads</h3><p class="plan__price"><strong>$999</strong><span>a month + 15% of ad spend</span></p><p class="plan__for">A full in-house boutique ad team for your business.</p><p class="plan__inherits">Everything in Growth, plus</p><ul class="plan__list"><li><i class="ph ph-check" aria-hidden="true"></i><span>Ads built for Google, Meta and ChatGPT</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Image and video ad creative</span></li><li><i class="ph ph-check" aria-hidden="true"></i><span>Campaigns set up, run and tuned toward your goals and your return on ad spend</span></li></ul><a class="button" href="/contact/" data-track="home_plan_ads">Start with Growth + Ads <i class="ph ph-arrow-right" aria-hidden="true"></i></a></article>
-        </div>
-        <p class="plan-note">The $999 covers ad setup, creative and monitoring. Ad management is a standard 15% of ad spend on top. The ad budget itself is paid directly to Google, Meta or ChatGPT.</p>
-      </div>
-    </section>
+<main id="main">
 
-    <section class="section">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <div class="section-head__copy">
-            <h2 class="section-title">Digital <span class="nobreak">agency-grade</span> growth without the agency.</h2>
-            <p class="section-lede">The work you’d expect from a Chicago or New York agency, from a studio small enough that you always know who is doing it.</p>
-          </div>
-          <a class="button button--cream" href="/about/">Meet Jonathan <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </header>
-        <div class="cmp-stage" role="table" aria-label="How working with Ánimo compares with a traditional agency" data-compare-board>
-          <div class="cmp-mesh" aria-hidden="true"><span class="cmp-blob cmp-blob--cream"></span><span class="cmp-blob cmp-blob--sage"></span><span class="cmp-blob cmp-blob--marigold"></span><span class="cmp-blob cmp-blob--coral"></span></div>
-          <div class="cmp-glow" aria-hidden="true"></div>
-          <div class="cmp-head" role="row">
-            <div class="cmp-head__blank" role="cell"></div>
-            <div class="cmp-head__agency" role="columnheader">A traditional agency</div>
-            <div class="cmp-head__animo" role="columnheader"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"></div>
-          </div>
-          <div class="cmp-rows" role="rowgroup">
-            <div class="cmp-row is-active" role="row" tabindex="0" data-accent="sage">
-              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Who does the work</span></div>
-              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>An account manager passes requests to specialists.</span></p>
-              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>The senior person on the call does the work, with a direct line to Jon.</span></p>
-            </div>
-            <div class="cmp-row" role="row" tabindex="0" data-accent="marigold">
-              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Speed</span></div>
-              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>Ticket queues and weeks per change.</span></p>
-              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>An AI-assisted build stack ships changes in days, not weeks. A new website is live within 14 days of kickoff.</span></p>
-            </div>
-            <div class="cmp-row" role="row" tabindex="0" data-accent="coral">
-              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Price</span></div>
-              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>Retainers sized to cover staff and office.</span></p>
-              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>Three flat monthly plans from $199, published up front.</span></p>
-            </div>
-            <div class="cmp-row" role="row" tabindex="0" data-accent="deep-sage">
-              <div class="cmp-label" role="rowheader"><span class="cmp-dot" aria-hidden="true"></span><span>Reporting</span></div>
-              <p class="cmp-agency" role="cell"><span class="cmp-who" aria-hidden="true">A traditional agency</span><span>A monthly PDF.</span></p>
-              <p class="cmp-animo" role="cell"><span class="cmp-who" aria-hidden="true">Ánimo</span><span>A live client board with results, notes and ideas.</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<div class="hero on-colour" id="hero">
+  <img class="shot" src="/assets/hero/animo-studio-stage-20261208.jpg" alt="" width="2400" height="1350" fetchpriority="high">
+  <div class="floor"></div>
+  <div class="stage3d" id="stage3d" role="img" aria-label="A turntable with four objects, one for each of the four fixes: a rising chart for traffic, a website window, a star for reputation and a chat bubble for what’s next">
+    <p class="hint" id="hint" aria-hidden="true">Drag to turn</p>
+  </div>
 
-    <section class="section section--sage">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <div class="section-head__copy">
-            <p class="eyebrow eyebrow--marigold">Current and former clients</p>
-            <h2 class="section-title">Trusted with the first impression.</h2>
-            <p class="section-lede">Ánimo works with Closer Horizons and Acadia Counseling on clearer sites, easier counselor search and SEO.</p>
-          </div>
-          <a class="button" href="/work/">See the work <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </header>
-        <div class="client-strip">
-          <a class="client-tile" href="https://www.closerhorizons.com/" target="_blank" rel="noopener noreferrer" data-reveal><span class="site-shot"><img src="/assets/clients/closer-horizons-homepage.jpg" alt="The Closer Horizons website homepage" width="1200" height="750" loading="lazy" decoding="async"></span><span class="client-tile__body"><span class="case-logo"><img src="/assets/clients/closer-horizons-logo.png" alt="Closer Horizons" width="882" height="768" loading="lazy"></span><span class="client-tile__copy"><strong>Closer Horizons</strong><span>Website experience and consultation path</span><span class="client-tile__link">Check out the website <i class="ph ph-arrow-right" aria-hidden="true"></i></span></span></span><span class="visually-hidden">(opens in a new tab)</span></a>
-          <a class="client-tile" href="https://acadiacounseling.com/" target="_blank" rel="noopener noreferrer" data-reveal><span class="site-shot"><img src="/assets/clients/acadia-counseling-homepage.jpg" alt="The Acadia Counseling website homepage" width="1200" height="750" loading="lazy" decoding="async"></span><span class="client-tile__body"><span class="case-logo"><img src="/assets/clients/acadia-counseling-logo.webp" alt="Acadia Counseling — Healing Happens Here" width="822" height="153" loading="lazy"></span><span class="client-tile__copy"><strong>Acadia Counseling</strong><span>Counselor search, SEO and digital marketing</span><span class="client-tile__link">Check out the website <i class="ph ph-arrow-right" aria-hidden="true"></i></span></span></span><span class="visually-hidden">(opens in a new tab)</span></a>
-        </div>
-      </div>
-    </section>
+  <div class="copy">
+    <p class="eye">For small businesses in Louisville, Kentucky</p>
+    <h1><span>More traffic.</span> <span>More bookings.</span> <span>More <b>revenue.</b></span></h1>
+  </div>
 
-    <section class="section section--paper">
-      <div class="container">
-        <div class="cta-block" data-reveal>
-          <div>
-            <h2>Modernize your website. Drive more revenue.</h2>
-            <ol class="cta-steps">
-              <li><strong>Free AI Search Visibility Check</strong><span>A written report within 2 business days. No charge, and a call is optional.</span></li>
-              <li><strong>Pick a plan</strong><span>$199, $499 or $999 a month.</span></li>
-              <li><strong>Grow</strong><span>Monthly work, reviewed with you on your Ánimo Hub.</span></li>
-            </ol>
-          </div>
-          <a class="button button--dark" href="/contact/" data-track="home_final_cta">Start a conversation <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
-  </main>
+  <div class="fix" id="pillar" aria-live="polite">
+    <h2 class="t">More of the right visitors.</h2>
+    <p class="d">Search, Google Maps and ads that bring more of the right people to your site and through your door.</p>
+    <a class="more" data-track="hero_fix_1" href="/services/seo-packages/">Bring in more traffic <span aria-hidden="true">→</span></a>
+  </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid"><div class="footer-brand"><img src="/assets/animo-horizontal.svg" alt="Ánimo" width="780" height="220"><div class="footer-about"><picture class="footer-founder-frame"><source media="(max-width: 720px)" srcset="/assets/jonathan-nichols-footer-tall-20261205.jpg"><img class="footer-founder" src="/assets/jonathan-nichols-footer-20261204.jpg" alt="Jonathan Nichols, founder and CEO of Ánimo" width="240" height="240" loading="lazy" decoding="async"></picture><p>Websites, search and ads that bring small businesses more customers. Based in <a href="/louisville-digital-marketing/" style="text-decoration:underline">Louisville, Kentucky</a>. <strong>Work directly with founder and CEO Jonathan Nichols.</strong></p></div></div><div class="footer-col"><ul aria-label="Services"><li><a href="/services/">Services</a></li><li><a href="/small-businesses/">Small businesses</a></li><li><a href="/therapy-practices/">Therapy practices</a></li><li><a href="/louisville-web-design/">Louisville web design</a></li><li><a href="/louisville-seo/">Louisville SEO</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/work/">Current and former clients</a></li><li><a href="/contact/">Start a project</a></li></ul></div><div class="footer-col"><ul aria-label="Company"><li><a href="/about/">About</a></li><li><a href="/insights/">Insights</a></li><li><a href="/contact/">Contact</a></li><li><a href="mailto:letsconnect@animoplatform.net">Email Jonathan</a></li></ul></div></div><div class="footer-bottom"><span>© <span data-year></span> Ánimo, LLC · Louisville, Kentucky</span><span>Modernize your website. Drive more revenue.</span></div>
+  <div class="acts">
+    <a data-track="hero_contact" class="btn light" href="/contact/">Start a conversation</a>
+  </div>
+
+  <div class="quarters" id="quarters" role="group" aria-label="The four fixes">
+    <button type="button" aria-pressed="true"><span class="lg">Traffic</span><span class="sm">Traffic</span></button>
+    <button type="button" aria-pressed="false"><span class="lg">Website</span><span class="sm">Website</span></button>
+    <button type="button" aria-pressed="false"><span class="lg">Reputation</span><span class="sm">Reputation</span></button>
+    <button type="button" aria-pressed="false"><span class="lg">What’s next</span><span class="sm">What’s next</span></button>
+  </div>
+</div>
+
+<section id="four-fixes">
+  <div class="head">
+    <h2>Four problems small businesses <em>bring us.</em></h2>
+    <p>Here is what each one looks like, and what Ánimo brings in its place. You watch the results on your own live client board.</p>
+  </div>
+  <div class="tiles">
+    <article class="tile">
+      <div class="disc"><svg width="44" height="44" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" aria-hidden="true"><path d="M6 44h40M10 36l10-10 8 6 14-18"/><path d="M34 14h8v8"/></svg></div>
+      <span class="pill sage">Traffic</span>
+      <h3>More of the right visitors.</h3>
+      <dl>
+        <dt>The problem</dt><dd>Not enough people find you, online or in person.</dd>
+        <dt>What we bring</dt><dd>SEO, Google Maps, local search and ads that bring more of the right people to your site and through your door.</dd>
+      </dl>
+      <p class="stat">1.5–3×</p>
+      <p class="with">the traffic and conversions to expect in your first 12 months. SEO · Google Business Profile and Maps · Google and Meta ads · Call and direction tracking</p>
+      <a data-track="home_fix_traffic" class="link" href="/services/seo-packages/">Bring in more traffic <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a>
+    </article>
+    <article class="tile">
+      <div class="disc"><svg width="44" height="44" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="9" width="40" height="30" rx="3"/><path d="M6 17h40M12 24h14M12 30h9"/><path d="M33 27v15l4-3.500 2.500 5.500 3-1.400-2.500-5.400H45z" fill="#fcf9f2"/></svg></div>
+      <span class="pill coral">Website</span>
+      <h3>A site that turns visits into bookings.</h3>
+      <dl>
+        <dt>The problem</dt><dd>People reach your site and leave without booking, calling or buying.</dd>
+        <dt>What we bring</dt><dd>Website design and UX tuned for conversion, so more visits become appointments, sales and revenue.</dd>
+      </dl>
+      <p class="with">Website design · UX and page speed · Booking and contact flows · Conversion tracking</p>
+      <a data-track="home_fix_website" class="link" href="/services/conversion-optimization/">Turn more visits into bookings <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a>
+    </article>
+    <article class="tile">
+      <div class="disc"><svg width="44" height="44" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M26 6l6.200 12.600 13.800 2-10 9.800 2.400 13.800L26 37.600l-12.400 6.600L16 30.400 6 20.600l13.800-2z"/></svg></div>
+      <span class="pill gold">Reputation</span>
+      <h3>A name people trust.</h3>
+      <dl>
+        <dt>The problem</dt><dd>When someone looks you up, what they find is thin, out of date or different from one place to the next.</dd>
+        <dt>What we bring</dt><dd>A stronger brand and reputation everywhere people check: Google, reviews, directories and AI search tools.</dd>
+      </dl>
+      <p class="with">Reviews · Listings · Brand and content · AI search visibility</p>
+      <a data-track="home_fix_reputation" class="link" href="/contact/">Build a name people trust <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a>
+    </article>
+    <article class="tile">
+      <div class="disc"><svg width="44" height="44" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h36v26H24l-10 8v-8H8z"/><path d="M26 15l2.400 5.600L34 23l-5.600 2.400L26 31l-2.400-5.600L18 23l5.600-2.400z"/></svg></div>
+      <span class="pill">What’s next</span>
+      <h3>Ready for what’s next.</h3>
+      <dl>
+        <dt>The problem</dt><dd>Most small-business sites were built for the way people searched five years ago.</dd>
+        <dt>What we bring</dt><dd>A site and a business tuned for search as it works today, and ready for the next 1 to 3 years, as AI agents do more of the searching and recommending.</dd>
+      </dl>
+      <p class="with">Structured data · Plain answers · Agent-ready booking and contact</p>
+      <a data-track="home_fix_next" class="link" href="/services/ai-search-optimization/">Get ready for AI search <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a>
+    </article>
+  </div>
+  <p class="fine note">The 1.5 to 3× range comes from the website sessions and conversions Ánimo clients have seen so far. It is what we plan for, not a guarantee: your starting point and your market set the pace.</p>
+  <div class="who">
+    <p><strong>Who it’s for.</strong> Small businesses with a website and room to grow: local shops, practices, studios and service businesses.</p>
+    <a data-track="home_practice_link" class="link" href="/therapy-practices/">Run a therapy practice? Start here <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="head">
+    <h2>Three plans. One <em>flat price</em> a month.</h2>
+    <p>You should know what this costs before you pick up the phone. Choose the plan that fits the budget. Each one includes everything in the plan before it.</p>
+  </div>
+  <div class="free on-colour">
+    <div>
+      <p class="eye">Free, before any plan</p>
+      <h3>The AI Search Visibility Check</h3>
+      <p>A written report within 2 business days: how you show up in Google, ChatGPT and other AI answers, and what fixing the gaps could return. Limited to 10 a month, with an optional 30-minute call with Jonathan.</p>
     </div>
-  </footer>
-  <script type="module" src="/assets/site.js?v=20261204-header"></script>
-  <script type="module">
-    import { mountGradient } from "/assets/gradient.js?v=20261204-motion";
-    const hero = document.querySelector("[data-gradient-hero]");
-    if (hero) mountGradient(hero);
-    const fixRow = document.querySelector("[data-fix-row]");
-    if (fixRow) import("/assets/fix-row.js?v=20261204-row").then(({ mountFixRow }) => mountFixRow(fixRow)).catch(() => {});
-    const compareBoard = document.querySelector("[data-compare-board]");
-    if (compareBoard) import("/assets/compare-board.js?v=20261205").then(({ mountCompareBoard }) => mountCompareBoard(compareBoard)).catch(() => {});
-  </script>
+    <a data-track="home_free_call" class="btn light" href="/contact/#check">Get the free check</a>
+  </div>
+  <div class="plans">
+    <article class="tile plan">
+      <span class="pill sage">Care</span>
+      <p class="price">$199 <small>a month</small></p>
+      <p class="sub">Keep the site healthy and know your numbers.</p>
+      <ul>
+        <li>A one-hour data review with you every month: your metrics, your progress and open Q&amp;A</li>
+        <li>Your own Ánimo Hub dashboard, with all your analytics in one place</li>
+        <li>A project board, meeting notes, and a running list of ideas and process improvements</li>
+        <li>Website maintenance: leaks, glitches and bugs fixed</li>
+        <li>Your site kept tuned for Google and AI search</li>
+        <li>Light website work, such as new pages and homepage updates</li>
+      </ul>
+      <a data-track="home_plan_care" class="btn dark" href="/contact/">Start with Care</a>
+    </article>
+    <article class="tile plan">
+      <span class="pill coral">Growth</span>
+      <p class="price">$499 <small>a month</small></p>
+      <p class="sub">Build the site, the search presence and the reputation.</p>
+      <ul>
+        <li class="plus">Everything in Care, plus</li>
+        <li>Full website development, including future projects</li>
+        <li>A new website live within 14 days of kickoff</li>
+        <li>End-to-end conversion work, with UX improvements across your site</li>
+        <li>New brand assets: brand kits, logos, animations and images</li>
+        <li>Deeper organic SEO work and keyword gap analysis</li>
+        <li>Structured data and tuning for AI tools such as ChatGPT and Gemini</li>
+        <li>Reputation management across Google Business Profile, ChatGPT and Apple</li>
+        <li>A monthly red-flag report on anything hurting your reputation</li>
+      </ul>
+      <a data-track="home_plan_growth" class="btn dark" href="/contact/">Start with Growth</a>
+    </article>
+    <article class="tile plan">
+      <span class="pill gold">Growth + Ads</span>
+      <p class="price">$999 <small>a month + 15% of ad spend</small></p>
+      <p class="sub">A full in-house boutique ad team for your business.</p>
+      <ul>
+        <li class="plus">Everything in Growth, plus</li>
+        <li>Ads built for Google, Meta and ChatGPT</li>
+        <li>Image and video ad creative</li>
+        <li>Campaigns set up, run and tuned toward your goals and your return on ad spend</li>
+      </ul>
+      <a data-track="home_plan_ads" class="btn dark" href="/contact/">Start with Growth + Ads</a>
+    </article>
+  </div>
+  <p class="fine note">The $999 covers ad setup, creative and monitoring. Ad management is a standard 15% of ad spend on top. The ad budget itself is paid directly to Google, Meta or ChatGPT. <a data-track="home_pricing_page" href="/pricing/">Compare the plans</a></p>
+</section>
+
+<section>
+  <div class="head">
+    <h2>Digital agency-grade growth <em>without the agency.</em></h2>
+    <p>The work you’d expect from a Chicago or New York agency, from a studio small enough that you always know who is doing it.</p>
+  </div>
+  <table class="cmp">
+    <thead><tr><th scope="col"><span class="fine">&nbsp;</span></th><th scope="col">A traditional agency</th><th scope="col">Ánimo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Who does the work</th><td data-l="A traditional agency">An account manager passes requests to specialists.</td><td data-l="Ánimo">The senior person on the call does the work, with a direct line to Jon.</td></tr>
+      <tr><th scope="row">Speed</th><td data-l="A traditional agency">Ticket queues and weeks per change.</td><td data-l="Ánimo">An AI-assisted build stack ships changes in days, not weeks. A new website is live within 14 days of kickoff.</td></tr>
+      <tr><th scope="row">Price</th><td data-l="A traditional agency">Retainers sized to cover staff and office.</td><td data-l="Ánimo">Three flat monthly plans from $199, published up front.</td></tr>
+      <tr><th scope="row">Reporting</th><td data-l="A traditional agency">A monthly PDF.</td><td data-l="Ánimo">A live client board with results, notes and ideas.</td></tr>
+    </tbody>
+  </table>
+  <div class="jon">
+    <img src="/assets/jonathan-nichols-footer-20261204.jpg" alt="Jonathan Nichols" width="72" height="72">
+    <div>
+      <div>Work directly with founder and CEO Jonathan Nichols.</div>
+      <a class="link" href="/about/">Meet Jonathan <svg width="8" height="12" viewBox="0 0 8 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 1l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="head">
+    <h2>Trusted with the <em>first impression.</em></h2>
+    <p>Ánimo works with Closer Horizons and Acadia Counseling on clearer sites, easier counselor search and SEO. <a href="/work/">See the work</a></p>
+  </div>
+  <div class="clients">
+    <article class="client">
+      <a class="clip" href="https://www.closerhorizons.com/about" target="_blank" rel="noopener" aria-label="Closer Horizons About page (opens in a new tab)"><video src="/assets/clients/closer-horizons-about-20261208.mp4" poster="/assets/clients/closer-horizons-about-20261208.jpg" width="1200" height="750" autoplay loop muted playsinline preload="metadata" aria-label="A scroll down the Closer Horizons About page"></video></a>
+      <h3>Closer Horizons</h3>
+      <p>Website experience and consultation path</p>
+      <a class="link" href="https://www.closerhorizons.com/about" target="_blank" rel="noopener">Check out the website <span class="fine">(opens in a new tab)</span></a>
+    </article>
+    <article class="client">
+      <a class="clip" href="https://acadiacounseling.com/" target="_blank" rel="noopener" aria-label="Acadia Counseling website (opens in a new tab)"><video src="/assets/clients/acadia-find-your-fit-20261208.mp4" poster="/assets/clients/acadia-find-your-fit-20261208.jpg" width="1200" height="750" autoplay loop muted playsinline preload="metadata" aria-label="Choosing who counseling is for, where and what for on the Acadia Counseling homepage, and the list of counselors narrowing to match"></video></a>
+      <h3>Acadia Counseling</h3>
+      <p>Counselor search, SEO and digital marketing</p>
+      <a class="link" href="https://acadiacounseling.com/" target="_blank" rel="noopener">Check out the website <span class="fine">(opens in a new tab)</span></a>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="head"><h2>Three steps <em>to start.</em></h2><p>No charge for the first one, and a call is optional.</p></div>
+  <div class="steps">
+    <div>
+      <div class="disc"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" aria-hidden="true"><circle cx="23" cy="23" r="13"/><path d="M33 33l11 11M17 23l4.500 4.500L30 19"/></svg></div>
+      <h3>Free AI Search Visibility Check</h3>
+      <p>A written report within 2 business days. No charge, and a call is optional.</p>
+    </div>
+    <div>
+      <div class="disc"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" aria-hidden="true"><rect x="8" y="10" width="36" height="32"/><path d="M8 20h36M20 20v22M32 20v22"/></svg></div>
+      <h3>Pick a plan</h3>
+      <p>$199, $499 or $999 a month.</p>
+    </div>
+    <div>
+      <div class="disc"><svg width="52" height="52" viewBox="0 0 52 52" fill="none" stroke="#2F2F2C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M26 46V22"/><path d="M26 28c-9-2-14-9-13-18 8 1 13 7 13 16z"/><path d="M26 28c9-2 14-9 13-18-8 1-13 7-13 16z"/></svg></div>
+      <h3>Grow</h3>
+      <p>Monthly work, reviewed with you on your Ánimo Hub.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band on-colour">
+  <svg class="rib" viewBox="0 0 960 540" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 300 C 200 420, 420 180, 640 240 S 900 420, 990 300" fill="none" stroke="#7A8C5D" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M-20 360 C 240 470, 460 250, 660 300 S 900 460, 990 370" fill="none" stroke="#E8826B" stroke-opacity=".45" stroke-width="10"/>
+    <path d="M-20 420 C 240 520, 480 320, 680 368 S 910 500, 990 440" fill="none" stroke="#F5A623" stroke-opacity=".3" stroke-width="4"/>
+  </svg>
+  <div class="copy">
+    <p class="eye">Start with the free check</p>
+    <p class="h2">Modernize your website. Drive more revenue.</p>
+    <p class="lead">Websites, search and ads that bring small businesses more customers.</p>
+    <a data-track="home_final_cta" class="btn light" href="/contact/">Start a conversation</a>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="cols">
+    <div>
+      <img class="mark" src="/assets/animo-horizontal.svg" alt="Ánimo" width="170" height="48">
+      <p>Websites, search and ads that bring small businesses more customers. Based in Louisville, Kentucky.</p>
+      <p><a href="mailto:letsconnect@animoplatform.net">letsconnect@animoplatform.net</a></p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="/small-businesses/">Small businesses</a></li>
+        <li><a href="/therapy-practices/">Therapy practices</a></li>
+        <li><a href="/louisville-web-design/">Louisville web design</a></li>
+        <li><a href="/louisville-seo/">Louisville SEO</a></li>
+        <li><a href="/pricing/">Pricing</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Ánimo</h4>
+      <ul>
+        <li><a href="/work/">Current and former clients</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="fine">© Ánimo, LLC · <a href="/louisville-digital-marketing/">Louisville, Kentucky</a> · Modernize your website. Drive more revenue.</p>
+</footer>
+
+<script type="module">
+const PILLARS = [
+  { t: 'More of the right visitors.', d: 'Search, Google Maps and ads that bring more of the right people to your site and through your door.', l: 'Bring in more traffic', h: '/services/seo-packages/' },
+  { t: 'A site that turns visits into bookings.', d: 'Website design and UX built around one job: turning visitors into appointments, sales and revenue.', l: 'Turn more visits into bookings', h: '/services/conversion-optimization/' },
+  { t: 'A name people trust.', d: 'A stronger brand everywhere people check: Google, reviews, directories and AI search tools.', l: 'Build a name people trust', h: '/contact/' },
+  { t: 'Ready for what’s next.', d: 'A site tuned for search as it works today, and ready as AI agents do more of the recommending.', l: 'Get ready for AI search', h: '/services/ai-search-optimization/' },
+];
+const hero = document.getElementById('hero'), stage = document.getElementById('stage3d');
+const pillar = document.getElementById('pillar'), tabs = [...document.querySelectorAll('#quarters button')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone = matchMedia('(max-width: 860px)'), hint = document.getElementById('hint');
+if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Swipe to turn';
+const DWELL = 6000; hero.style.setProperty('--dwell', DWELL + 'ms');
+let active = 0, onTurn = () => {};
+
+function show(i, user) {
+  active = (i % 4 + 4) % 4;
+  tabs.forEach((b, n) => b.setAttribute('aria-pressed', n === active));
+  const p = PILLARS[active];
+  pillar.innerHTML = `<h2 class="t">${p.t}</h2><p class="d">${p.d}</p><a class="more" data-track="hero_fix_${active + 1}" href="${p.h}">${p.l} <span aria-hidden="true">→</span></a>`;
+  pillar.classList.remove('swap'); void pillar.offsetWidth; pillar.classList.add('swap');
+  onTurn(active);
+  if (user) stopAuto();
+}
+let timer = 0;
+function stopAuto() { clearInterval(timer); timer = 0; hero.classList.remove('auto'); }
+function startAuto() { if (reduce || timer) return; hero.classList.add('auto'); timer = setInterval(() => { if (!document.hidden) show(active + 1); }, DWELL); }
+tabs.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+startAuto();
+
+try {
+  const THREE = await import('/assets/vendor/three/three.module.min.js');
+  const C = { cream: 0xF5EBD8, sage: 0x7A8C5D, deep: 0x4A5D3A, coral: 0xE8826B, gold: 0xF5A623, dcoral: 0xC85A3D, char: 0x2F2F2C };
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
+
+  scene.add(new THREE.HemisphereLight(0xfff6e6, 0x6d7f55, 1.15));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.4); sun.position.set(4.5, 8, 5.5); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 6; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6, near: 1, far: 24 }); scene.add(sun);
+  const rim = new THREE.DirectionalLight(0xffd9a0, 0.7); rim.position.set(-6, 3, -4); scene.add(rim);
+
+  const mat = (color, rough = 0.6) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.02 });
+  const solid = (geo, color, rough) => { const m = new THREE.Mesh(geo, mat(color, rough)); m.castShadow = m.receiveShadow = true; return m; };
+  const extrude = (shape, depth, bevel = 0.05) => { const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 28 }); g.center(); return g; };
+
+  // floor that only catches the shadow, so the turntable sits on the photographed studio
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.28 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.56; floor.receiveShadow = true; scene.add(floor);
+
+  const wheel = new THREE.Group(); scene.add(wheel);
+  const R = 2.7, H = 0.56;
+  const base = solid(new THREE.CylinderGeometry(R, R, H, 96), C.cream, 0.75); base.position.y = -H / 2; wheel.add(base);
+  const lip = solid(new THREE.CylinderGeometry(R + 0.09, R + 0.09, 0.1, 96), 0xe6d9c0, 0.8); lip.position.y = -H + 0.05; wheel.add(lip);
+  const WEDGE = [C.deep, C.coral, C.gold, C.char];
+  WEDGE.forEach((col, i) => {
+    // quadrant i is centred on angle i*90deg, measured from +z toward +x
+    const g = new THREE.CylinderGeometry(R - 0.14, R - 0.14, 0.05, 48, 1, false, i * Math.PI / 2 - Math.PI / 4 + 0.02, Math.PI / 2 - 0.04);
+    const w = solid(g, col, 0.7); w.position.y = 0.026; w.castShadow = false; wheel.add(w);
+  });
+  const hub = solid(new THREE.CylinderGeometry(0.22, 0.22, 0.12, 40), C.cream, 0.5); hub.position.y = 0.06; wheel.add(hub);
+
+  // 1 · rising chart
+  const chart = new THREE.Group();
+  [[-0.52, 0.55], [0, 0.95], [0.52, 1.4]].forEach(([x, h]) => { const b = solid(new THREE.BoxGeometry(0.36, h, 0.36), C.cream); b.position.set(x, h / 2, 0); chart.add(b); });
+  const curve = new THREE.CatmullRomCurve3([[-0.78, 0.95, 0], [-0.3, 1.25, 0], [0.1, 1.5, 0], [0.62, 2.0, 0]].map(p => new THREE.Vector3(...p)));
+  chart.add(solid(new THREE.TubeGeometry(curve, 40, 0.055, 12), C.coral, 0.45));
+  const tip = solid(new THREE.ConeGeometry(0.15, 0.32, 24), C.coral, 0.45); tip.position.set(0.7, 2.08, 0); tip.rotation.z = -Math.PI / 2 + 0.75; chart.add(tip);
+
+  // 2 · website window with a button and a cursor
+  const rr = (w, h, r) => { const sh = new THREE.Shape(); sh.moveTo(-w + r, h); sh.lineTo(w - r, h); sh.quadraticCurveTo(w, h, w, h - r); sh.lineTo(w, -h + r); sh.quadraticCurveTo(w, -h, w - r, -h); sh.lineTo(-w + r, -h); sh.quadraticCurveTo(-w, -h, -w, -h + r); sh.lineTo(-w, h - r); sh.quadraticCurveTo(-w, h, -w + r, h); return sh; };
+  const pin = new THREE.Group(); pin.add(solid(extrude(rr(1.05, 0.78, 0.14), 0.26, 0.05), C.cream, 0.5));
+  const front = 0.2;
+  const bar = solid(extrude(rr(0.93, 0.09, 0.06), 0.05, 0.015), C.char, 0.6); bar.position.set(0, 0.56, front); pin.add(bar);
+  [C.coral, C.gold, C.sage].forEach((col, n) => { const dot = solid(new THREE.SphereGeometry(0.045, 16, 12), col, 0.4); dot.position.set(-0.78 + n * 0.14, 0.56, front + 0.05); pin.add(dot); });
+  [[0.62, 0.3], [0.44, 0.1]].forEach(([w, y]) => { const ln = solid(extrude(rr(w / 2, 0.05, 0.04), 0.04, 0.012), 0xb9c49c, 0.6); ln.position.set(-0.86 + w / 2, y, front); pin.add(ln); });
+  const cta = solid(extrude(rr(0.36, 0.13, 0.1), 0.1, 0.03), C.coral, 0.45); cta.position.set(-0.5, -0.3, front + 0.03); pin.add(cta);
+  const pic = solid(extrude(rr(0.3, 0.36, 0.06), 0.04, 0.012), C.sage, 0.6); pic.position.set(0.52, -0.02, front); pin.add(pic);
+  const cur = new THREE.Shape(); cur.moveTo(0, 0); cur.lineTo(0, -0.62); cur.lineTo(0.15, -0.47); cur.lineTo(0.27, -0.72); cur.lineTo(0.37, -0.67); cur.lineTo(0.25, -0.43); cur.lineTo(0.45, -0.43); cur.closePath();
+  const arrow = solid(extrude(cur, 0.1, 0.025), C.char, 0.5); arrow.position.set(0.02, -0.62, front + 0.22); arrow.rotation.z = 0.12; pin.add(arrow);
+
+  // 3 · star
+  const starShape = new THREE.Shape();
+  for (let n = 0; n < 10; n++) { const r = n % 2 ? 0.4 : 0.92, a = n * Math.PI / 5 + Math.PI / 2; starShape[n ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
+  starShape.closePath();
+  const star = new THREE.Group(); star.add(solid(extrude(starShape, 0.3, 0.07), C.cream, 0.45));
+
+  // 4 · chat bubble with a spark
+  const bub = new THREE.Shape(), bw = 0.95, bh = 0.62, br = 0.24;
+  bub.moveTo(-bw + br, bh); bub.lineTo(bw - br, bh); bub.quadraticCurveTo(bw, bh, bw, bh - br); bub.lineTo(bw, -bh + br); bub.quadraticCurveTo(bw, -bh, bw - br, -bh);
+  bub.lineTo(-0.2, -bh); bub.lineTo(-0.62, -bh - 0.42); bub.lineTo(-0.56, -bh); bub.lineTo(-bw + br, -bh); bub.quadraticCurveTo(-bw, -bh, -bw, -bh + br); bub.lineTo(-bw, bh - br); bub.quadraticCurveTo(-bw, bh, -bw + br, bh);
+  const spark = new THREE.Shape(), q = 0.09; spark.moveTo(0, 0.42);
+  spark.quadraticCurveTo(q, q, 0.42, 0); spark.quadraticCurveTo(q, -q, 0, -0.42); spark.quadraticCurveTo(-q, -q, -0.42, 0); spark.quadraticCurveTo(-q, q, 0, 0.42);
+  const chat = new THREE.Group(); const bubM = solid(extrude(bub, 0.3, 0.06), C.cream, 0.5); chat.add(bubM);
+  const sp = solid(extrude(spark, 0.12, 0.03), C.gold, 0.4); sp.position.set(0.05, 0.2, 0.26); chat.add(sp);
+
+  const items = [chart, pin, star, chat].map((g, i) => {
+    const box = new THREE.Box3().setFromObject(g), size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
+    const k = 1.75 / size.y; g.scale.setScalar(k);
+    g.position.set(-mid.x * k, -box.min.y * k, -mid.z * k);
+    const holder = new THREE.Group(), spin = new THREE.Group(); spin.add(g); holder.add(spin);
+    const a = i * Math.PI / 2; holder.position.set(Math.sin(a) * 1.5, 0.07, Math.cos(a) * 1.5); holder.rotation.y = a;
+    wheel.add(holder); return { holder, spin, lift: 0, grow: 0 };
+  });
+
+  function fit() {
+    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    const narrow = phone.matches;
+    camera.position.set(0, narrow ? 4.5 : 4.4, narrow ? 11.6 : 11.2); camera.lookAt(0, 0.75, 0); camera.updateProjectionMatrix();
+    wheel.position.x = narrow ? 0 : 0.55;
+  }
+  new ResizeObserver(fit).observe(stage); fit();
+
+  // swing: a spring on the wheel's angle, so each quarter turn overshoots a little and settles
+  let rot = 0.9, vel = 0, target = 0, dragging = false, lastX = 0, seen = true, last = performance.now();
+  onTurn = i => { const want = -i * Math.PI / 2; target = want + Math.round((rot - want) / (Math.PI * 2)) * Math.PI * 2; };
+  // mouse drag or finger swipe: sideways turns the table, up and down still scrolls the page
+  let downX = 0, held = false;
+  stage.addEventListener('pointerdown', e => { held = true; downX = lastX = e.clientX; });
+  stage.addEventListener('pointermove', e => {
+    if (!held) return;
+    if (!dragging && Math.abs(e.clientX - downX) > 6) { dragging = true; vel = 0; lastX = e.clientX; stage.classList.add('dragging'); try { stage.setPointerCapture(e.pointerId); } catch {} stopAuto(); hint.style.opacity = 0; }
+    if (dragging) { rot += (e.clientX - lastX) * (phone.matches ? 0.013 : 0.009); lastX = e.clientX; }
+  });
+  const drop = () => { held = false; if (!dragging) return; dragging = false; stage.classList.remove('dragging'); show(Math.round(-rot / (Math.PI / 2)), true); };
+  stage.addEventListener('pointerup', drop); stage.addEventListener('pointercancel', drop);
+  new IntersectionObserver(([en]) => { seen = en.isIntersecting; }).observe(hero);
+
+  renderer.setAnimationLoop(now => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!seen || document.hidden) return;
+    if (!dragging) {
+      if (reduce) { rot = target; vel = 0; }
+      else { vel += (target - rot) * 34 * dt; vel *= Math.exp(-6.2 * dt); rot += vel * dt; }
+    }
+    wheel.rotation.y = rot;
+    items.forEach((it, i) => {
+      const on = i === active && !dragging ? 1 : 0;
+      it.grow += (on - it.grow) * Math.min(1, dt * 6);
+      it.holder.scale.setScalar(0.82 + it.grow * 0.3);
+      it.holder.position.y = 0.07 + it.grow * (0.16 + (reduce ? 0 : Math.sin(now / 900) * 0.05));
+      it.holder.rotation.y = -rot;   // every model keeps facing the camera as the table turns
+      it.spin.rotation.y = (reduce ? 0 : it.grow * Math.sin(now / 1400) * 0.5) + (1 - it.grow) * (it.holder.position.x * Math.cos(rot) + it.holder.position.z * Math.sin(rot) > 0.3 ? -0.5 : 0.5) * (1 - it.grow);
+    });
+    renderer.render(scene, camera);
+  });
+} catch (err) {
+  // no WebGL or no network for three.js: fall back to the still photograph
+  hero.querySelector('.shot').src = '/assets/hero/animo-studio-still-20261208.jpg'; hero.querySelector('.shot').style.objectPosition = '78% 50%';
+  hint.hidden = true; console.warn('3D hero unavailable', err);
+}
+</script>
+<script>
+// client clips: play only while on screen, and not at all for people who ask for reduced motion
+(() => { const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (still) return e.target.pause(); e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .25 });
+  document.querySelectorAll('.client video').forEach(v => { if (still) { v.removeAttribute('autoplay'); v.pause(); } io.observe(v); }); })();
+</script>
+<script>
+// CTA clicks, named the same way assets/site.js names them on the other pages
+document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (!a) return;
+  if (typeof window.gtag === 'function') window.gtag('event', 'cta_click', { cta_name: a.dataset.track, page_path: location.pathname });
+  if (typeof window.fbq === 'function') window.fbq('trackCustom', 'CTAClick', { cta_name: a.dataset.track }); });
+</script>
 </body>
 </html>
