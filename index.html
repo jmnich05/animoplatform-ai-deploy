@@ -298,6 +298,12 @@
 
   /* Clients */
   .work { background: #fff; }
+  .film .frame { position: relative; max-width: 1120px; margin: 0 auto; background: #EFE6D2; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .film .sound { position: absolute; left: 50%; top: 20px; transform: translateX(-50%); font: 500 15px/20px var(--geo); color: var(--cream); background: var(--charcoal); border: 0; padding: 12px 20px; cursor: pointer; }
+  .film .sound[hidden] { display: none; }
+  .film .sound:focus-visible { outline: 2px solid var(--marigold); outline-offset: 3px; }
+  .film .note { font-size: 14px; color: var(--ink-soft); margin: 14px 0 0; }
   .clients { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (max-width: 760px) { .clients { grid-template-columns: 1fr; } }
   .client { background: var(--cream); padding: 12px 12px 24px; }
@@ -388,6 +394,17 @@
     <button type="button" aria-pressed="false"><span class="lg">What’s next</span><span class="sm">What’s next</span></button>
   </div>
 </div>
+
+<section class="film" id="film" aria-labelledby="film-title">
+  <div class="head">
+    <h2 id="film-title">How a business <em>gets found.</em></h2>
+    <p>From the first website to an AI that picks for you, in 40 seconds.</p>
+  </div>
+  <div class="frame">
+    <video id="film-video" src="/assets/films/20261208/how-a-business-gets-found.mp4" poster="/assets/films/20261208/how-a-business-gets-found.jpg" width="1280" height="720" controls playsinline preload="metadata" aria-label="How a business gets found: 1991 to 2027, a 40-second film with sound"></video>
+    <button class="sound" type="button" hidden>Turn sound on</button>
+  </div>
+</section>
 
 <section id="four-fixes">
   <div class="head">
@@ -788,6 +805,28 @@ try {
 document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (!a) return;
   if (typeof window.gtag === 'function') window.gtag('event', 'cta_click', { cta_name: a.dataset.track, page_path: location.pathname });
   if (typeof window.fbq === 'function') window.fbq('trackCustom', 'CTAClick', { cta_name: a.dataset.track }); });
+</script>
+<script>
+// film under the hero: starts when scrolled to, with sound where the browser allows it.
+// Browsers refuse sound until the visitor has clicked or tapped the page; then it starts muted with a "Turn sound on" button.
+(() => { const v = document.getElementById('film-video'); if (!v) return;
+  const btn = v.parentElement.querySelector('.sound');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   // they press play themselves
+  let started = false, stopped = false, tracked = false;
+  const track = () => { if (tracked || v.muted) return; tracked = true;
+    if (typeof window.gtag === 'function') window.gtag('event', 'video_start', { film: 'how_a_business_gets_found', page_path: location.pathname }); };
+  const start = () => { v.muted = false;
+    v.play().then(() => { btn.hidden = true; track(); })
+      .catch(() => { v.muted = true; v.play().then(() => { btn.hidden = false; }).catch(() => {}); }); };
+  btn.addEventListener('click', () => { v.muted = false; v.currentTime = 0; v.play(); btn.hidden = true; track(); });
+  v.addEventListener('volumechange', () => { if (!v.muted) { btn.hidden = true; track(); } });
+  v.addEventListener('pause', () => { if (!v.dataset.auto) stopped = true; });   // a visitor's own pause is kept
+  v.addEventListener('ended', () => { stopped = true; btn.hidden = true; });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) { if (!stopped && v.paused) { started ? v.play().catch(() => {}) : start(); started = true; } }
+    else if (!v.paused) { v.dataset.auto = '1'; v.pause(); setTimeout(() => { delete v.dataset.auto; }, 0); }
+  }, { threshold: .6 }).observe(v);
+})();
 </script>
 </body>
 </html>
