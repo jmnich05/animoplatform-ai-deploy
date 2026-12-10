@@ -1041,3 +1041,21 @@ body.hero-exploring::before {
   .footer-news__row .button { width: auto; padding-inline: 16px; }
   .site-footer .footer-bottom { gap: 4px; padding-top: 18px; }
 }
+
+/* Legal pages and the legal link row below the footer (2026-12-10) */
+.legal-copy { max-width: 720px; font-size: 1.02rem; line-height: 1.65; }
+.legal-copy h2, .legal-copy h3 { font-family: var(--sans); }
+.legal-copy h2 { margin: 2.2rem 0 .6rem; font-size: 1.45rem; line-height: 1.2; }
+.legal-copy h3 { margin: 1.4rem 0 .4rem; font-size: 1.1rem; }
+.legal-copy p, .legal-copy ul { margin: 0 0 1rem; }
+.legal-copy ul { padding-left: 1.25rem; }
+.legal-copy li { margin-bottom: .45rem; }
+.legal-copy a { text-decoration: underline; text-underline-offset: 2px; }
+.legal-updated { font: 600 .85rem/1.4 var(--mono); color: var(--charcoal); }
+.legal-sign { margin-top: 2.4rem !important; font: 600 .85rem/1.5 var(--mono); }
+.legal-todo { background: #ffe58a; color: #222; padding: 0 .2em; }
+.legal-links { padding: 14px 0 18px; font: 600 .8rem/1.4 var(--mono); }
+.legal-links .container { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: center; }
+.legal-links a { color: var(--charcoal); text-decoration: underline; text-underline-offset: 3px; }
+.legal-links a:hover, .legal-links a:focus-visible { color: var(--deep-sage); }
+.guide-form__note a, .footer-news__note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
