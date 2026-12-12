@@ -5,6 +5,18 @@
 .section-title--mid { font-size: clamp(1.9rem, 3.6vw, 3.1rem); }
 .section--sage .section-title--mid { color: var(--paper); }
 
+/* Local study alongside the offer, in the page source even without scripts. */
+.local-study { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 48px; margin-top: 52px; padding-top: 30px; border-top: 2px solid var(--deep-sage); }
+.local-study h2 { margin: 12px 0 0; font: 800 clamp(1.55rem, 2.5vw, 2.2rem)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.local-study p { margin: 0; }
+.local-study p + p { margin-top: 10px; }
+.local-study a { color: var(--deep-sage); text-decoration: underline; text-underline-offset: 4px; }
+.local-study__link { display: inline-block; margin-top: 16px; font: 700 1rem/1.4 var(--sans); }
+.local-study a:hover { color: var(--ink); }
+@media (max-width: 800px) {
+  .local-study { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 38px; padding-top: 24px; }
+}
+
 /* Price box beside the page heading */
 .seo-kicker { align-self: end; }
 .seo-kicker__name { display: block; color: var(--marigold); font: 600 0.89rem/1.2 var(--condensed); letter-spacing: 0; }
