@@ -1,3 +1,11 @@
+# Printed QR stickers (2026-09) carry this misspelled domain, with two Ts. Ánimo owns it
+# so the stickers work. Keep this rule first, and keep the domain renewed.
+[[redirects]]
+  from = "https://animoplattform.net/*"
+  to = "https://animoplatform.net/:splat"
+  status = 301
+  force = true
+
 # Retired 2026-10-28 when Ánimo narrowed to e-commerce brands and therapy practices.
 [[redirects]]
   from = "/personal-ai/*"
