@@ -75,6 +75,7 @@ Structured data, 2026-12-05: every public page except the data-deletion page and
 - Use pull requests and Netlify deploy previews for review.
 - Do not manually deploy a production-only copy that is not committed here.
 - Keep canonical and social URLs on `https://animoplatform.net`.
+- `animoplattform.net` (two Ts) is owned on purpose: the September 2026 QR stickers were printed with it. It is a domain alias on this Netlify site and the first rule in `netlify.toml` forwards it to `animoplatform.net`. Keep the alias, the rule and the domain renewal. New artwork uses the correct spelling.
 - Update `sitemap.xml` when adding or removing public pages.
 
 ## Measurement setup

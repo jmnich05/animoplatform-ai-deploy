@@ -502,8 +502,8 @@ body.hero-exploring::before {
 .plain-list i { margin-top: 5px; color: var(--deep-coral); }
 
 .work-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .75fr); gap: 60px; align-items: center; }
-.work-logo-panel { display: grid; min-height: 360px; place-items: center; padding: 50px; border: 1px solid var(--ink); background: var(--paper); box-shadow: var(--lift-2); }
-.work-logo-panel img { max-width: 370px; max-height: 190px; object-fit: contain; }
+.work-logo-panel { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 360px; place-items: center; padding: 50px; border: 1px solid var(--ink); background: var(--paper); box-shadow: var(--lift-2); }
+.work-logo-panel img { width: 100%; max-width: 370px; height: auto; max-height: 190px; object-fit: contain; }
 .hero-growth--compact { min-height: 440px; }
 .platform-grid { grid-template-columns: 1fr 1fr; }
 .platform-logo { width: 32px; height: 32px; }
@@ -632,7 +632,8 @@ body.hero-exploring::before {
   .hero-growth { min-height: 560px; }
   .offer-card { min-height: 540px; }
   .outcome-grid { grid-template-columns: 1fr 1fr; }
-  .feature-split, .page-hero-grid, .work-hero { grid-template-columns: 1fr; }
+  .feature-split, .page-hero-grid { grid-template-columns: 1fr; }
+  .work-hero { grid-template-columns: minmax(0, 1fr); }
   .booking-grid { grid-template-columns: 1fr; }
   .booking-copy { position: static; }
   .insight-card { min-height: 430px; }
