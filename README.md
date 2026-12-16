@@ -78,6 +78,18 @@ Structured data, 2026-12-05: every public page except the data-deletion page and
 - `animoplattform.net` (two Ts) is owned on purpose: the September 2026 QR stickers were printed with it. It is a domain alias on this Netlify site and the first rule in `netlify.toml` forwards it to `animoplatform.net`. Keep the alias, the rule and the domain renewal. New artwork uses the correct spelling.
 - Update `sitemap.xml` when adding or removing public pages.
 
+## Distribb articles
+
+Distribb (distribb.io) writes SEO articles for Ánimo and publishes them through its "API Webhook" option to `POST https://animoplatform.net/api/distribb-webhook`, a Netlify function in `netlify/functions/distribb-webhook.mjs` (helpers in `netlify/lib/distribb/`). Set up 2026-12-16.
+
+- **Nothing goes live on its own.** Each article is committed to one rolling branch, `distribb/articles`, with one pull request into `main` titled "Distribb articles waiting for review". New articles join that pull request until it is merged; after a merge the next article opens a new one. Check every page on the deploy preview, then merge to publish. One pull request rather than one per article, because every article also edits `insights/index.html`, `sitemap.xml` and `llms.txt` and separate pull requests would conflict.
+- **What an article changes:** a new page at `/insights/<slug>/` built from the live header and footer in `insights/index.html` (so it keeps up with site changes), a link at the top of "More guides" on `/insights/`, a `sitemap.xml` entry, a line in `llms.txt` under the Insights link, and an entry in `netlify/distribb-posts.json`, which maps Distribb article ids to slugs. An update keeps the post's URL and original date. A Draft gets `noindex` and is not listed anywhere. A slug that is already taken gets a number on the end.
+- **Article pages** load `assets/article-content.css` (tables, images, quotes, FAQs, YouTube embeds) after `site.css`; bump its `?v=` in `netlify/lib/distribb/render.mjs` when it changes. Distribb's HTML is cleaned before it is saved: no scripts, styles, forms, event handlers or non-YouTube iframes, and its FAQ JSON-LD moves to the page head. The free-check box and closing banner send `distribb_post_aside_check` and `distribb_post_final_check`.
+- **Security:** Distribb sends a token in the `Authorization`, `X-API-Key` and `x-make-apikey` headers; any wrong or missing token gets 401 and changes nothing. Retries with the same `Idempotency-Key` are answered without a second commit. Distribb's "Send Test Payload" (article id `connection-test`) is answered and never saved. `netlify.toml` returns 404 for `/netlify/*` so the function source and article record are not served.
+- **Netlify environment variables** (site settings, never in code): `DISTRIBB_WEBHOOK_TOKEN`, the Access Token pasted into Distribb (at least 32 characters); `DISTRIBB_GITHUB_TOKEN`, a fine-grained GitHub token for this repository only with Contents and Pull requests set to read and write; optional `DISTRIBB_AUTO_MERGE=true` to publish Distribb articles without review (off by default).
+- **To remove a published article,** delete its folder, its "More guides" link, its `sitemap.xml` and `llms.txt` lines and its entry in `netlify/distribb-posts.json` in one pull request, and remove or unpublish it in Distribb so it is not sent again.
+- Tests: `node --test netlify/tests/distribb-webhook.test.mjs` (Node 20 or later; GitHub is faked in memory).
+
 ## Measurement setup
 
 GA4 is installed directly site-wide with measurement ID `G-H20MPFJEKF`; Google Tag Manager is not installed. CTA clicks and demo interactions send lightweight events when `gtag` is available.
