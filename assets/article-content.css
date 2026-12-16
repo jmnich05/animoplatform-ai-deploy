@@ -1,0 +1,46 @@
+/* Long-form article content: posts published by the Distribb webhook.
+   Loaded only on those pages, after site.css. Bump the ?v= string in
+   netlify/lib/distribb/render.mjs (ARTICLE_CSS) when this file changes. */
+
+/* Lets wide tables and embeds scroll inside their box instead of widening the
+   page: on phones the layout is a 1fr grid, which grows to its widest child. */
+.article-body { min-width: 0; overflow-wrap: break-word; }
+.article-body > *:first-child { margin-top: 0; }
+.article-body p, .article-body li { font-size: 1.06rem; line-height: 1.68; }
+.article-body h2 { scroll-margin-top: 110px; }
+.article-body h3 { scroll-margin-top: 110px; }
+.article-body h4 { margin: 28px 0 10px; color: var(--ink); font: 800 1.12rem/1.2 var(--sans); letter-spacing: -.015em; }
+.article-body strong { color: var(--ink); }
+
+.article-figure { margin: 0 0 40px; }
+.article-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); box-shadow: var(--lift-2); }
+.article-body img { max-width: 100%; height: auto; }
+.article-body figure { margin: 34px 0; }
+.article-body figcaption { margin-top: 10px; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+
+.article-body blockquote { margin: 34px 0; padding: 4px 0 4px 24px; border-left: 5px solid var(--marigold); color: var(--charcoal); font: italic 1.25rem/1.5 var(--serif); }
+.article-body blockquote p { color: inherit; font: inherit; }
+.article-body hr { margin: 48px 0; border: 0; border-top: 1px solid var(--line); }
+.article-body code { padding: .1em .35em; background: var(--cream); font-size: .92em; }
+.article-body pre { overflow-x: auto; padding: 18px 20px; background: var(--ink); color: var(--paper); }
+.article-body pre code { padding: 0; background: none; color: inherit; }
+
+.article-table { margin: 34px 0; overflow-x: auto; border: 1px solid var(--ink); background: var(--paper); box-shadow: var(--lift-2); -webkit-overflow-scrolling: touch; }
+.article-table table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: .95rem; line-height: 1.45; }
+.article-table th, .article-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--charcoal); }
+.article-table thead th { background: var(--ink); color: var(--paper); font: 600 .84rem/1.2 var(--sans); }
+.article-table tbody tr:last-child > * { border-bottom: 0; }
+.article-table caption { padding: 12px 18px; caption-side: bottom; color: var(--muted); font-size: .86rem; text-align: left; }
+
+.article-body details { margin: 0; padding: 18px 0; border-top: 1px solid var(--line); }
+.article-body details:last-of-type { border-bottom: 1px solid var(--line); }
+.article-body summary { cursor: pointer; color: var(--ink); font: 800 1.1rem/1.3 var(--sans); }
+.article-body details > *:not(summary) { margin-bottom: 0; }
+
+.article-embed { position: relative; margin: 34px 0; aspect-ratio: 16 / 9; border: 1px solid var(--ink); background: var(--ink); }
+.article-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 720px) {
+  .article-body p, .article-body li { font-size: 1rem; }
+  .article-table th, .article-table td { padding: 12px 14px; }
+}
