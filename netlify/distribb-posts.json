@@ -1,0 +1,23 @@
+{
+  "_about": "Written by the Distribb webhook (netlify/functions/distribb-webhook.mjs). Maps Distribb article ids to Insights pages. Edit by hand only to remove a post.",
+  "articles": {
+    "151942": {
+      "slug": "best-digital-marketing-agencies-in-louisville-ky",
+      "title": "Best Digital Marketing Agencies in Louisville, KY",
+      "status": "Published",
+      "published": "2026-12-17",
+      "modified": "2026-12-17"
+    }
+  },
+  "deliveries": {
+    "distribb-publish_articles-151942-6525dbed40df452e9f9be3bdbdc588b4": {
+      "at": "2026-12-17T13:04:01.063Z",
+      "urls": [
+        "https://animoplatform.net/insights/best-digital-marketing-agencies-in-louisville-ky/"
+      ],
+      "slugs": [
+        "best-digital-marketing-agencies-in-louisville-ky"
+      ]
+    }
+  }
+}
