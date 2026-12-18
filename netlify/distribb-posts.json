@@ -14,6 +14,13 @@
       "status": "Published",
       "published": "2026-12-17",
       "modified": "2026-12-17"
+    },
+    "151944": {
+      "slug": "how-to-choose-a-digital-marketing-agency",
+      "title": "How to Choose a Digital Marketing Agency",
+      "status": "Published",
+      "published": "2026-12-18",
+      "modified": "2026-12-18"
     }
   },
   "deliveries": {
@@ -51,6 +58,15 @@
       ],
       "slugs": [
         "advertising-agency-louisville-ky"
+      ]
+    },
+    "distribb-publish_articles-151944-d82219036dc841a7bf88cf3ca8d6ef63": {
+      "at": "2026-12-18T13:45:42.714Z",
+      "urls": [
+        "https://animoplatform.net/insights/how-to-choose-a-digital-marketing-agency/"
+      ],
+      "slugs": [
+        "how-to-choose-a-digital-marketing-agency"
       ]
     }
   }
