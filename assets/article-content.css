@@ -37,10 +37,20 @@
 .article-body summary { cursor: pointer; color: var(--ink); font: 800 1.1rem/1.3 var(--sans); }
 .article-body details > *:not(summary) { margin-bottom: 0; }
 
+/* Distribb's callout boxes: <div class="key-takeaway|pro-tip"><strong>Label:</strong> text</div>.
+   The text sits straight in the div, not in a <p>, so it gets the body type here. */
+.article-body .key-takeaway, .article-body .pro-tip { margin: 34px 0; padding: 20px 24px; border: 1px solid var(--ink); border-left-width: 6px; color: #4f4942; font-size: 1.06rem; line-height: 1.68; box-shadow: var(--lift-1); }
+.article-body .key-takeaway { border-left-color: var(--deep-sage); background: var(--cream); }
+.article-body .pro-tip { border-left-color: var(--marigold); background: #fdeccb; }
+.article-body .key-takeaway strong, .article-body .pro-tip strong { color: var(--ink); font: 800 1.02em/1.3 var(--sans); letter-spacing: -.01em; }
+.article-body .key-takeaway > :first-child, .article-body .pro-tip > :first-child { margin-top: 0; }
+.article-body .key-takeaway > :last-child, .article-body .pro-tip > :last-child { margin-bottom: 0; }
+
 .article-embed { position: relative; margin: 34px 0; aspect-ratio: 16 / 9; border: 1px solid var(--ink); background: var(--ink); }
 .article-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 @media (max-width: 720px) {
   .article-body p, .article-body li { font-size: 1rem; }
+  .article-body .key-takeaway, .article-body .pro-tip { padding: 16px 18px; font-size: 1rem; }
   .article-table th, .article-table td { padding: 12px 14px; }
 }
