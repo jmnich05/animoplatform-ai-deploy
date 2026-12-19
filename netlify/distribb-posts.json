@@ -21,6 +21,13 @@
       "status": "Published",
       "published": "2026-12-18",
       "modified": "2026-12-18"
+    },
+    "151945": {
+      "slug": "advertising-agency-lexington-ky",
+      "title": "Best Advertising Agencies in Lexington, KY",
+      "status": "Published",
+      "published": "2026-12-19",
+      "modified": "2026-12-19"
     }
   },
   "deliveries": {
@@ -85,6 +92,15 @@
       ],
       "slugs": [
         "how-to-choose-a-digital-marketing-agency"
+      ]
+    },
+    "distribb-publish_articles-151945-25a5217888624eb88e7509cb7035575d": {
+      "at": "2026-12-19T13:46:07.262Z",
+      "urls": [
+        "https://animoplatform.net/insights/advertising-agency-lexington-ky/"
+      ],
+      "slugs": [
+        "advertising-agency-lexington-ky"
       ]
     }
   }
