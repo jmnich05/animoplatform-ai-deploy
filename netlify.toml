@@ -33,9 +33,10 @@
   status = 301
   force = true
 
+# Landing page address from an ended Google Ads campaign. It returned a 404.
 [[redirects]]
-  from = "/small-business-ai-consulting/*"
-  to = "/insights/ai-consulting-louisville-small-business/"
+  from = "/ai-consulting/*"
+  to = "/small-business-ai-consulting/"
   status = 301
   force = true
 
