@@ -7,6 +7,27 @@
       "status": "Published",
       "published": "2026-12-17",
       "modified": "2026-12-17"
+    },
+    "151943": {
+      "slug": "advertising-agency-louisville-ky",
+      "title": "Best Advertising Agencies in Louisville, KY",
+      "status": "Published",
+      "published": "2026-12-17",
+      "modified": "2026-12-17"
+    },
+    "151944": {
+      "slug": "how-to-choose-a-digital-marketing-agency",
+      "title": "How to Choose a Digital Marketing Agency",
+      "status": "Published",
+      "published": "2026-12-18",
+      "modified": "2026-12-18"
+    },
+    "151945": {
+      "slug": "advertising-agency-lexington-ky",
+      "title": "Best Advertising Agencies in Lexington, KY",
+      "status": "Published",
+      "published": "2026-12-19",
+      "modified": "2026-12-19"
     }
   },
   "deliveries": {
@@ -17,6 +38,69 @@
       ],
       "slugs": [
         "best-digital-marketing-agencies-in-louisville-ky"
+      ]
+    },
+    "distribb-publish_articles-151943-894514a832b44af7bdf86379812f910d": {
+      "at": "2026-12-17T15:45:49.874Z",
+      "urls": [
+        "https://animoplatform.net/insights/advertising-agency-louisville-ky/"
+      ],
+      "slugs": [
+        "advertising-agency-louisville-ky"
+      ]
+    },
+    "distribb-publish_articles-151943-8e7eadc95bcc47f086d52b31f22247d5": {
+      "at": "2026-12-17T16:00:26.636Z",
+      "urls": [
+        "https://animoplatform.net/insights/advertising-agency-louisville-ky/"
+      ],
+      "slugs": [
+        "advertising-agency-louisville-ky"
+      ]
+    },
+    "distribb-publish_articles-151943-fb03938fe2544adfad8b21952b4aee62": {
+      "at": "2026-12-17T16:15:26.024Z",
+      "urls": [
+        "https://animoplatform.net/insights/advertising-agency-louisville-ky/"
+      ],
+      "slugs": [
+        "advertising-agency-louisville-ky"
+      ]
+    },
+    "distribb-publish_articles-151944-d82219036dc841a7bf88cf3ca8d6ef63": {
+      "at": "2026-12-18T13:45:42.714Z",
+      "urls": [
+        "https://animoplatform.net/insights/how-to-choose-a-digital-marketing-agency/"
+      ],
+      "slugs": [
+        "how-to-choose-a-digital-marketing-agency"
+      ]
+    },
+    "distribb-publish_articles-151944-22740d66e9654cbcb4e62cb567f9cd3e": {
+      "at": "2026-12-18T14:01:20.811Z",
+      "urls": [
+        "https://animoplatform.net/insights/how-to-choose-a-digital-marketing-agency/"
+      ],
+      "slugs": [
+        "how-to-choose-a-digital-marketing-agency"
+      ]
+    },
+    "distribb-publish_articles-151944-a699111e9872468abc0a2375b1bfcda6": {
+      "at": "2026-12-18T14:15:31.495Z",
+      "urls": [
+        "https://animoplatform.net/insights/how-to-choose-a-digital-marketing-agency/"
+      ],
+      "slugs": [
+        "how-to-choose-a-digital-marketing-agency"
+      ]
+    },
+    "distribb-publish_articles-151945-25a5217888624eb88e7509cb7035575d": {
+      "at": "2026-12-19T13:46:07.262Z",
+      "urls": [
+        "https://animoplatform.net/insights/advertising-agency-lexington-ky/"
+      ],
+      "slugs": [
+        "advertising-agency-lexington-ky"
       ]
     }
   }
