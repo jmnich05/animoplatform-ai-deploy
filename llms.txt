@@ -13,6 +13,7 @@ Plans, billed monthly: Care $199, Growth $499, Growth + Ads $999 plus 15% of ad 
 - [SEO packages](https://animoplatform.net/services/seo-packages/): monthly SEO with published prices
 - [AI search optimization](https://animoplatform.net/services/ai-search-optimization/): helping ChatGPT, Gemini and Google's AI describe a business accurately
 - [Conversion optimization](https://animoplatform.net/services/conversion-optimization/): fixing the pages and booking steps where visitors drop off
+- [AI consulting for small business](https://animoplatform.net/small-business-ai-consulting/): one repeating job at a time, set up in your own tools with a person approving the result; fixed price quoted before work starts
 - [Website maintenance](https://animoplatform.net/services/website-maintenance/): upkeep on the Care plan
 - [Squarespace SEO](https://animoplatform.net/services/squarespace-seo/): SEO for Squarespace sites
 
