@@ -2,7 +2,7 @@
 // animoplatform.net. The header, footer and asset versions are copied from the
 // current insights/index.html, so a post always carries the live site chrome.
 
-export const ARTICLE_CSS = '/assets/article-content.css?v=20261216-distribb';
+export const ARTICLE_CSS = '/assets/article-content.css?v=20261217-callouts';
 const DEFAULT_IMAGE = 'https://animoplatform.net/assets/hero/animo-growth-system.jpg';
 const JONATHAN_ID = 'https://animoplatform.net/about/#jonathan-nichols';
 const TIME_ZONE = 'America/New_York';

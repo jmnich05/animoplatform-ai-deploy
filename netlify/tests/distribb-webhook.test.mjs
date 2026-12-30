@@ -16,7 +16,9 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const read = (path) => readFileSync(root + path, 'utf8');
 const SITE = {
   'insights/index.html': read('insights/index.html'),
-  'sitemap.xml': read('sitemap.xml'),
+  // The Insights date only moves forward, and each merged article moves the live
+  // one forward, so start it before NOW to keep these tests from depending on it.
+  'sitemap.xml': read('sitemap.xml').replace(/(<loc>https:\/\/animoplatform\.net\/insights\/<\/loc><lastmod>)[^<]*/, '$12026-01-01'),
   'llms.txt': read('llms.txt'),
   'insights/seo-vs-google-ads/index.html': read('insights/seo-vs-google-ads/index.html'),
   'index.html': '<!DOCTYPE html><title>home</title>',
